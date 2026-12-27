@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O festival das cores</title>
+<meta name="claude:search" content="Livro de colorir infantil em estilo aconchegante, com traço grosso e arredondado, 24 páginas em formato carta 8,5 por 11 polegadas. Quatro ursinhos originais organizam um festival para trazer de volta as cores do Morro do Trevo, com convites, biscoitos, música, fantasias e pipas, e a criança completa atividades de desenhar e decorar. Dá para colorir tocando nas áreas, trocar entre português, inglês e espanhol e ver a capa completa para Amazon KDP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d9415f,#4a1622);--bg2:light-dark(#bf3352,#3a1019);--ink:#fff;--acc:#ffd23f;--line:#1c1c1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Andika,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Baloo 2",Andika,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:14px}
+header p{margin:8px 0 0;max-width:64ch;opacity:.95}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:18px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg span{font-size:14px;opacity:.9;margin-right:4px}
+button{font:700 16px/1 Andika,system-ui,sans-serif;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:2px solid #fff8;background:transparent;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:#1c1c1c;border-color:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.pal button{width:44px;height:44px;padding:0;border:3px solid #fff;box-shadow:0 2px 0 #0003}
+.pal button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:3px}
+.pal .er{background:#fff;color:#1c1c1c;font-size:13px;width:auto;padding:0 12px}
+.pal .tool{width:auto;padding:0 14px;border-color:#fff8;box-shadow:none}
+.book{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(5vw,16px) 18px;scrollbar-width:thin}
+.pg{flex:0 0 min(560px,84vw);aspect-ratio:8.5/11;scroll-snap-align:center;background:#fff;border-radius:6px;box-shadow:0 10px 30px #0006;overflow:hidden}
+.pg svg{display:block;width:100%;height:100%}
+.pic .r{stroke:var(--line);stroke-linejoin:round;stroke-linecap:round;cursor:pointer;transition:fill .15s}
+.pic .l{stroke:var(--line);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pic .k{fill:var(--line);stroke:none}
+.pic .w{fill:#fff;stroke:none}
+.pic .b{fill:#fff;stroke:var(--line)}
+.pic .bs{fill:#fff;stroke:none}
+.pic .d{fill:none;stroke:#555;stroke-dasharray:7 6;stroke-linecap:round}
+.pic text{pointer-events:none;font-family:Andika,sans-serif;font-weight:700;fill:var(--line);stroke:none}
+.pic text.fx{pointer-events:auto;font-family:"Baloo 2",sans-serif;font-weight:800;stroke:var(--line);paint-order:stroke;cursor:pointer}
+.pic text.h{font-family:"Baloo 2",sans-serif;font-weight:800}
+.nav{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:0 16px 8px}
+.nav output{min-width:120px;text-align:center;font-weight:700}
+.sec{background:var(--bg2)}
+.rot div{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid #ffffff3a}
+.rot b{font-family:"Baloo 2",sans-serif;font-size:26px;color:var(--acc);line-height:1}
+.rot i{font-style:normal;opacity:.9;font-size:15px}
+.rot em{font-style:normal;font-weight:700}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px 32px}
+.spec dl{margin:0}.spec dt{font-weight:700;color:var(--acc);margin-top:12px}.spec dd{margin:2px 0 0}
+.scroll{overflow-x:auto}
+#kdp svg{display:block;width:100%;min-width:640px;height:auto;border-radius:4px;box-shadow:0 8px 24px #0005}
+#kdp:not(.g) .gd{display:none}
+.note{font-size:14px;opacity:.85;margin-top:14px}
+@media(max-width:600px){.rot div{grid-template-columns:40px minmax(0,1fr)}.rot div>:last-child{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.blank{display:none}
+@page{size:8.5in 11in;margin:0}
+@media print{
+  body{background:#fff}
+  header,section,.nav,.blank.blankhide{display:none!important}
+  .book{display:block;overflow:visible;padding:0}
+  .pg{width:8.5in;height:11in;box-shadow:none;border-radius:0;break-after:page}
+  .blank{display:block;width:8.5in;height:11in;break-after:page}
+}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>O festival das cores</h1>
+    <p>Livro de colorir e criar, com traço grosso e cenas cheias de detalhes. Toque numa cor e depois numa parte do desenho. As páginas com moldura tracejada são para a criança desenhar, decorar e inventar.</p>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Idioma do livro"><span>Idioma</span>
+        <button id="l-pt" data-lang="pt" aria-pressed="true">PT</button>
+        <button id="l-en" data-lang="en" aria-pressed="false">EN</button>
+        <button id="l-es" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <div class="seg" role="group" aria-label="Modo de visualização"><span>Ver</span>
+        <button id="m-color" data-mode="color" aria-pressed="true">Para colorir</button>
+        <button id="m-full" data-mode="full" aria-pressed="false">Colorido</button>
+      </div>
+    </div>
+    <div class="pal" id="pal" aria-label="Lápis de cor"></div>
+  </div>
+</header>
+
+<main>
+  <div class="book" id="book" aria-label="Páginas do livro"></div>
+  <div class="nav">
+    <button id="prev" aria-label="Página anterior">‹ Anterior</button>
+    <output id="cnt">1 / 24</output>
+    <button id="next" aria-label="Próxima página">Próxima ›</button>
+  </div>
+</main>
+
+<section class="band sec">
+  <div class="wrap">
+    <h2>Roteiro página a página</h2>
+    <div class="rot" id="rot"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Capa completa para o KDP</h2>
+    <p style="margin:-6px 0 12px;opacity:.95;max-width:70ch">Verso, lombada e frente, no idioma escolhido acima. Brochura 8,5 × 11 pol, miolo em preto e branco, 48 páginas em papel branco (24 desenhos com o verso em branco): lombada de 0,108 pol, sangria de 0,125 pol, arquivo final de 17,358 × 11,25 pol.</p>
+    <label style="display:inline-flex;gap:10px;align-items:center;min-height:44px;cursor:pointer"><input type="checkbox" id="guias" checked style="width:22px;height:22px"> Mostrar guias de corte, margem de segurança e código de barras</label>
+    <div id="kdp" class="scroll g" style="margin-top:10px"></div>
+    <p class="note">Vermelho: linha de corte. Azul: lombada (com menos de 79 páginas o KDP não permite texto nela). Verde: margem de segurança. Caixa branca: espaço do código de barras. As guias não saem no PDF.</p>
+  </div>
+</section>
+
+<section class="band sec">
+  <div class="wrap">
+    <h2>Ficha para publicação</h2>
+    <div class="spec">
+      <dl>
+        <dt>Formato</dt><dd>8,5 × 11 pol (21,59 × 27,94 cm), sem sangria. Margens de 0,6 pol ou mais em todas as bordas.</dd>
+        <dt>Miolo</dt><dd>Tinta preta, papel branco, 24 desenhos impressos só de um lado: 48 páginas. Formato e tinta que costumam ser aceitos na distribuição estendida.</dd>
+      </dl>
+      <dl>
+        <dt>Estilo</dt><dd>Traço preto grosso e arredondado, personagens fofinhos e cenas aconchegantes cheias de objetos para pintar.</dd>
+        <dt>Criatividade</dt><dd>9 atividades: autorretrato, convite, nome do festival, biscoitos, fantasia, pipa, mural, festival da criança e certificado de artista.</dd>
+      </dl>
+      <dl>
+        <dt>Idiomas</dt><dd>Português, inglês e espanhol. Para outro idioma, basta traduzir as legendas.</dd>
+        <dt>Personagens</dt><dd>Originais, os mesmos ursinhos de "Um dia de abraços", sem ligação com marcas ou desenhos existentes.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+/* ================= cores e primitivas ================= */
+const C={mel:'#f6c444',bento:'#b07a4f',lua:'#8ec5f2',pipo:'#f4a3c0',red:'#e5484d',orange:'#f28c28',teal:'#2bb3b1',green:'#5fbf5a',dgreen:'#3f9a4a',trunk:'#9a6a43',sky:'#bfe6ff',sun:'#ffd23f',grass:'#8fd16a',hill:'#6fc06a',purple:'#8e5cc8',blue:'#4a90e2',water:'#7cc4f0',night:'#2b3a78',moon:'#fff3b0',pink:'#ff9fb5',white:'#ffffff',gray:'#b8c2cc',cream:'#fff1c9',wood:'#d9a066',dwood:'#a8703f',tan:'#e8b878',terra:'#d9774a',lilac:'#c9a7f0',mint:'#a8e6c8',peach:'#ffc9a8',dusk:'#ffb27a'};
+const lt=(h,p=.55)=>{const n=parseInt(h.slice(1),16),f=c=>Math.round(c+(255-c)*p);return '#'+[n>>16,(n>>8)&255,n&255].map(f).map(v=>v.toString(16).padStart(2,'0')).join('')};
+const SW=2.1;
+const R=(t,a,c)=>`<${t} ${a} class="r" data-c="${c}"/>`;
+const ln=(d,ex='')=>`<path d="${d}" class="l" ${ex}/>`;
+const K=(t,a)=>`<${t} ${a} class="k"/>`;
+const G=(x,y,s,inner,rot=0)=>`<g transform="translate(${x},${y})${rot?` rotate(${rot})`:''} scale(${s})" style="stroke-width:${(SW/s).toFixed(2)}">${inner}</g>`;
+const rect=(x,y,w,h,c,rx=0)=>R('rect',`x="${x}" y="${y}" width="${w}" height="${h}"${rx?` rx="${rx}"`:''}`,c);
+const circ=(x,y,r,c)=>R('circle',`cx="${x}" cy="${y}" r="${r}"`,c);
+const ell=(x,y,rx,ry,c)=>R('ellipse',`cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"`,c);
+const P_=(d,c)=>R('path',`d="${d}"`,c);
+const rnd=(a,b,i)=>a+(b-a)*((Math.sin(i*12.9898)*43758.5453)%1+1)%1;
+
+/* ================= ursinhos ================= */
+const POSE={down:[25,25],out:[95,95],up:[155,155],wave:[150,25],cheer:[130,130],hug:[100,100],hold:[165,25],carry:[-38,-38],point:[100,25],reach:[170,170]};
+const RAD=Math.PI/180;
+function paw(x,y,s,pose,side,flip){const a=POSE[pose][side===1?0:1];return [x+(flip?-1:1)*s*side*(19+28*Math.sin(a*RAD)),y+s*(-34+28*Math.cos(a*RAD))]}
+const arm=(side,a,c)=>`<g transform="translate(${side*19},-34) rotate(${-side*a})">${ell(0,13,7.5,15,c)}</g>`;
+function head(o){
+  const c=o.c,l=lt(c);let s='';
+  s+=circ(-19,-82,10,c)+circ(19,-82,10,c);
+  if(!o.back) s+=circ(-19,-82,5,l)+circ(19,-82,5,l);
+  s+=circ(0,-60,26,c);
+  const acc=o.acc;
+  if(acc==='cap') s+=P_('M-25,-67 Q-25,-92 0,-92 Q25,-92 25,-67 Q0,-75 -25,-67 Z',C.orange)+(o.back?'':P_('M8,-71 Q30,-77 40,-69 Q30,-63 6,-65 Z',C.orange))+circ(0,-91,3,C.orange);
+  if(acc==='bow') s+=`<g transform="translate(-20,-88) rotate(-18)">${P_('M0,0 L-13,-9 L-13,9 Z',C.red)+P_('M0,0 L13,-9 L13,9 Z',C.red)+circ(0,0,4,C.red)}</g>`;
+  if(o.hat==='crown') s+=P_('M-15,-82 L-17,-102 L-8,-92 L0,-106 L8,-92 L17,-102 L15,-82 Q0,-87 -15,-82 Z',C.sun)+circ(0,-94,2.6,C.red);
+  if(o.hat==='pj') s+=P_('M-22,-77 Q0,-90 22,-77 L8,-116 Q-10,-104 -22,-77 Z',o.pjc||C.blue)+circ(8,-117,6,C.white)+ln('M-14,-86 Q2,-94 16,-88');
+  if(o.hat==='party') s+=P_('M-12,-84 L0,-118 L12,-84 Q0,-88 -12,-84 Z',C.purple)+circ(0,-119,5,C.sun)+ln('M-7,-96 L6,-100 M-4,-106 L4,-108');
+  if(o.back) return s;
+  s+=ell(0,-49,12,9,l)+circ(-19,-53,3.6,C.pink)+circ(19,-53,3.6,C.pink);
+  if(o.mood==='closed') s+=ln('M-13,-64 Q-9,-68 -5,-64')+ln('M5,-64 Q9,-68 13,-64');
+  else s+=K('circle','cx="-9" cy="-64" r="3"')+K('circle','cx="9" cy="-64" r="3"')+'<circle cx="-8" cy="-65.2" r="1.1" class="w"/><circle cx="10" cy="-65.2" r="1.1" class="w"/>';
+  if(acc==='glasses') s+=ln('M-16,-64 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0')+ln('M2,-64 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0')+ln('M-2,-65 L2,-65');
+  s+=K('ellipse','cx="0" cy="-54" rx="4.5" ry="3.2"');
+  if(o.mood==='wow'||o.mood==='sing') s+=K('ellipse',`cx="0" cy="-45" rx="${o.mood==='sing'?4:3}" ry="${o.mood==='sing'?5:3.8}"`);
+  else s+=ln('M0,-51 L0,-48 M-6,-48 Q-3,-44 0,-48 Q3,-44 6,-48');
+  return s;
+}
+function bear(x,y,s,o){
+  const c=o.c,l=lt(c),[ra,la]=POSE[o.pose||'down'];let b='',arms=arm(1,ra,c)+arm(-1,la,c);
+  if(!o.head){
+    if(!o.armsFront) b+=arms;
+    b+=ell(-11,6,10,9,c)+ell(11,6,10,9,c)+ell(0,-18,24,27,c);
+    if(o.back) b+=circ(0,-2,6,l);
+    else b+=ell(0,-13,14,16,l)+ell(-11,10,5,3.5,l)+ell(11,10,5,3.5,l);
+    if(o.pjs) b+=ln('M-10,-34 L-10,4 M10,-34 L10,4')+circ(0,-28,1.8,C.white)+circ(0,-18,1.8,C.white);
+  }
+  b+=head(o);
+  if(o.acc==='scarf'&&!o.head) b+=P_('M-21,-38 Q0,-28 21,-38 L22,-31 Q0,-21 -22,-31 Z',C.teal)+P_('M6,-29 L15,-8 L5,-7 L0,-27 Z',C.sun)+ln('M7,-21 L12,-22 M9,-15 L13,-16');
+  if(!o.head&&o.armsFront) b+=arms;
+  const sc=o.flip?`scale(${-s},${s})`:`scale(${s})`;
+  return `<g transform="translate(${x},${y}) ${sc}" style="stroke-width:${(SW/s).toFixed(2)}">${b}</g>`;
+}
+const MEL=(x,y,s,p={})=>bear(x,y,s,{c:C.mel,acc:'bow',...p});
+const BEN=(x,y,s,p={})=>bear(x,y,s,{c:C.bento,acc:'cap',...p});
+const LUA=(x,y,s,p={})=>bear(x,y,s,{c:C.lua,acc:'glasses',...p});
+const PIP=(x,y,s,p={})=>bear(x,y,s,{c:C.pipo,acc:'scarf',...p});
+
+/* ================= cenário ================= */
+const sky=(c=C.sky)=>rect(0,0,400,460,c);
+const hills=(a=C.hill,b=C.grass)=>P_('M0,300 Q100,250 210,290 Q310,245 400,285 L400,460 L0,460 Z',a)+P_('M0,360 Q130,330 250,352 Q340,340 400,354 L400,460 L0,460 Z',b);
+function sun(x,y,r){let s='';for(let i=0;i<8;i++){const a=i*Math.PI/4,c=Math.cos(a),n=Math.sin(a);s+=ln(`M${(x+c*(r+6)).toFixed(1)},${(y+n*(r+6)).toFixed(1)} L${(x+c*(r+16)).toFixed(1)},${(y+n*(r+16)).toFixed(1)}`)}
+  return s+circ(x,y,r,C.sun)+K('circle',`cx="${x-r*.3}" cy="${y-r*.12}" r="${r*.08}"`)+K('circle',`cx="${x+r*.3}" cy="${y-r*.12}" r="${r*.08}"`)+ln(`M${x-r*.3},${y+r*.22} Q${x},${y+r*.5} ${x+r*.3},${y+r*.22}`)+circ(x-r*.5,y+r*.2,r*.1,C.pink)+circ(x+r*.5,y+r*.2,r*.1,C.pink)}
+const CLOUD='M-36,12 Q-46,-4 -28,-8 Q-26,-28 -6,-24 Q4,-40 22,-26 Q40,-26 38,-6 Q50,4 38,12 Z';
+const cloud=(x,y,s,c=C.white)=>G(x,y,s,P_(CLOUD,c));
+const CROWN='M-56,10 Q-70,-20 -40,-30 Q-36,-58 -6,-52 Q16,-72 38,-46 Q66,-40 56,-10 Q70,16 42,24 Q16,36 -12,26 Q-44,36 -56,10 Z';
+const tree=(x,y,s,fruit)=>G(x,y,s,P_('M-10,0 L-7,-60 L7,-60 L10,0 Z',C.trunk)+`<g transform="translate(0,-88)">${P_(CROWN,C.dgreen)}${fruit?[[-30,-10],[20,-28],[34,6],[-6,14],[-20,-34]].map(([a,b])=>circ(a,b,5,C.red)).join(''):ln('M-30,-6 q6,-6 12,0 M14,-20 q6,-6 12,0 M-4,10 q6,-6 12,0')}</g>`);
+const bush=(x,y,s,c=C.green)=>G(x,y,s,P_('M-32,0 Q-42,-18 -24,-24 Q-18,-40 0,-34 Q18,-42 26,-24 Q44,-18 34,0 Z',c)+circ(-12,-16,3,C.pink)+circ(10,-24,3,C.pink)+circ(20,-10,3,C.pink));
+function flower(x,y,c,s=1){let o=ln(`M0,0 L0,-15`)+P_('M0,-6 q-9,-6 -12,2 q8,3 12,-2 Z',C.green);for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;o+=circ(+(Math.cos(a)*5.5).toFixed(1),+(-20+Math.sin(a)*5.5).toFixed(1),4.3,c)}return G(x,y,s,o+circ(0,-20,3.2,C.sun))}
+const flowers=a=>a.map(([x,y,c,s])=>flower(x,y,c,s||1)).join('');
+const tufts=a=>a.map(([x,y])=>ln(`M${x},${y} l3,-9 l3,9 l3,-7 l3,7`)).join('');
+function treehouse(x,y,s,win=C.cream){return G(x,y,s,
+  `<g transform="translate(0,-150) scale(1.6)" style="stroke-width:${(SW/(s*1.6)).toFixed(2)}">${P_(CROWN,C.dgreen)}</g>`+
+  P_('M-46,0 Q-36,-50 -38,-128 L38,-128 Q36,-50 46,0 Z',C.trunk)+ln('M-30,-60 q4,-10 0,-20 M28,-40 q-4,-10 0,-20')+
+  P_('M-16,0 L-16,-34 Q0,-52 16,-34 L16,0 Z',C.red)+K('circle','cx="9" cy="-18" r="2.2"')+circ(0,-92,18,win)+ln('M-18,-92 L18,-92 M0,-110 L0,-74')+
+  P_('M-60,0 Q-52,-8 -46,0 Z',C.trunk)+P_('M46,0 Q54,-8 62,0 Z',C.trunk))}
+const moon=(x,y)=>P_(`M${x},${y-26} A26,26 0 1,0 ${x+10},${y+24} A20,20 0 1,1 ${x},${y-26} Z`,C.moon);
+function star(x,y,r,c=C.sun){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.48:r;p+=(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+','+(y+Math.sin(a)*q).toFixed(1)}return P_(p+'Z',c)}
+const heart=(x,y,s,c=C.red)=>G(x,y,s,P_('M0,-4 C-6,-14 -18,-6 0,9 C18,-6 6,-14 0,-4 Z',c));
+
+/* interior */
+const room=(wall,floor,fy)=>rect(0,0,400,fy,wall)+rect(0,fy,400,460-fy,floor)+ln(`M0,${fy+34} L400,${fy+34} M0,${fy+78} L400,${fy+78} M60,${fy} L52,${fy+34} M210,${fy} L206,${fy+34} M330,${fy} L334,${fy+34} M130,${fy+34} L124,${fy+78} M280,${fy+34} L284,${fy+78}`);
+function win(x,y,w,h,inner=''){return rect(x-6,y-6,w+12,h+12,C.white,4)+rect(x,y,w,h,C.sky)+inner+ln(`M${x+w/2},${y} L${x+w/2},${y+h} M${x},${y+h/2} L${x+w},${y+h/2}`)+
+  P_(`M${x-14},${y-12} Q${x+14},${y+h*.4} ${x-2},${y+h+10} L${x-20},${y+h+10} L${x-20},${y-12} Z`,C.pink)+P_(`M${x+w+14},${y-12} Q${x+w-14},${y+h*.4} ${x+w+2},${y+h+10} L${x+w+20},${y+h+10} L${x+w+20},${y-12} Z`,C.pink)+
+  ln(`M${x-26},${y-12} L${x+w+26},${y-12}`,'style="stroke-width:3.4"')+rect(x-12,y+h+6,w+24,8,C.white,3)}
+const shelf=(x,y,w)=>rect(x,y,w,7,C.wood,2)+ln(`M${x+12},${y+7} l0,10 l10,-10 M${x+w-12},${y+7} l0,10 l-10,-10`);
+const jar=(x,y,s,c)=>G(x,y,s,P_('M-10,0 L-10,-22 Q-10,-26 -6,-26 L6,-26 Q10,-26 10,-22 L10,0 Z',C.white)+rect(-8,-32,16,6,c,2)+rect(-6,-17,12,8,C.cream,1));
+const pot=(x,y,s,lc=C.green)=>G(x,y,s,P_('M0,-20 Q-16,-30 -20,-46 Q-4,-42 0,-20 Z',lc)+P_('M0,-20 Q16,-34 18,-50 Q2,-44 0,-20 Z',lc)+P_('M0,-20 Q-2,-44 6,-56 Q10,-40 0,-20 Z',lc)+P_('M-12,-18 L12,-18 L9,0 L-9,0 Z',C.terra)+rect(-14,-23,28,6,C.terra,2));
+const frame=(x,y,w,h,inner='',c=C.wood)=>rect(x,y,w,h,c,3)+rect(x+5,y+5,w-10,h-10,C.white)+inner;
+const rug=(x,y,rx,ry,c)=>ell(x,y,rx,ry,c)+ell(x,y,rx*.72,ry*.66,lt(c,.4))+ell(x,y,rx*.4,ry*.34,c)+ln(`M${x-rx-2},${y-6} l-8,-2 M${x-rx-2},${y} l-9,0 M${x-rx-2},${y+6} l-8,2 M${x+rx+2},${y-6} l8,-2 M${x+rx+2},${y} l9,0 M${x+rx+2},${y+6} l8,2`);
+const lamp=(x,y)=>rect(x-12,y-6,24,6,C.wood,2)+ln(`M${x},${y-6} L${x},${y-36}`,'style="stroke-width:3"')+P_(`M${x-18},${y-36} L${x-11},${y-62} L${x+11},${y-62} L${x+18},${y-36} Z`,C.sun);
+const books=(x,y)=>rect(x,y-12,46,12,C.red,2)+rect(x+4,y-24,40,12,C.blue,2)+rect(x+2,y-36,42,12,C.green,2)+ln(`M${x+8},${y-12} L${x+8},${y} M${x+12},${y-24} L${x+12},${y-12} M${x+36},${y-36} L${x+36},${y-24}`);
+const books2=(x,y)=>[0,1,2,3,4].map(i=>rect(x+i*11,y-(30+(i%2)*6),10,30+(i%2)*6,[C.red,C.sun,C.blue,C.green,C.purple][i],2)).join('');
+function scallop(x,y,w,h,n,c){let d=`M${x},${y} L${x+w},${y} L${x+w},${y+h}`;const st=w/n;for(let i=n;i>0;i--){d+=` Q${x+(i-.5)*st},${y+h+12} ${x+(i-1)*st},${y+h}`}return P_(d+' Z',c)}
+const table=(x,y,w,cloth=C.red)=>rect(x+14,y+8,10,90,C.dwood)+rect(x+w-24,y+8,10,90,C.dwood)+rect(x,y,w,10,C.wood,3)+(cloth?scallop(x-6,y-2,w+12,34,Math.round(w/28),cloth)+[...Array(Math.round(w/40))].map((_,i)=>heart(x+20+i*40,y+16,.5,C.white)).join(''):'');
+const chair=(x,y)=>rect(x-4,y-80,8,80,C.dwood,3)+rect(x+30,y-40,8,40,C.dwood,3)+rect(x-4,y-44,44,8,C.wood,3)+rect(x-6,y-90,12,50,C.wood,5);
+const mug=(x,y,c)=>ln(`M${x+10},${y-16} a7,7 0 1,1 0,12`,'style="stroke-width:3"')+rect(x-10,y-22,20,22,c,4)+heart(x,y-11,.4,C.white)+ln(`M${x-4},${y-27} q-4,-6 0,-12 M${x+4},${y-27} q4,-6 0,-12`);
+const cookie=(x,y,r,deco=1)=>circ(x,y,r,C.tan)+(deco?[[-.4,-.3],[.3,-.4],[.1,.3],[-.3,.4],[.45,.2]].map(([a,b])=>circ(x+a*r,y+b*r,r*.12,C.dwood)).join(''):'');
+const cupcake=(x,y,s,c=C.pink)=>G(x,y,s,P_('M-14,-18 L14,-18 L10,0 L-10,0 Z',C.lua)+ln('M-7,-18 L-5,0 M0,-18 L0,0 M7,-18 L5,0')+P_('M-17,-18 Q-20,-30 -8,-32 Q-4,-44 6,-38 Q18,-40 16,-28 Q22,-22 17,-18 Z',c)+circ(0,-42,4,C.red)+ln('M0,-46 q2,-5 6,-6'));
+function cake(x,y,s,candles=5){let o=ell(0,4,74,10,C.white)+rect(-62,-40,124,40,C.pink,6)+P_('M-62,-34 Q-50,-22 -40,-34 Q-28,-22 -16,-34 Q-4,-22 8,-34 Q20,-22 32,-34 Q44,-22 62,-34 L62,-40 L-62,-40 Z',C.white)+
+  rect(-46,-74,92,34,C.lua,6)+P_('M-46,-68 Q-36,-58 -26,-68 Q-16,-58 -6,-68 Q4,-58 14,-68 Q24,-58 34,-68 Q40,-60 46,-68 L46,-74 L-46,-74 Z',C.white)+
+  rect(-30,-102,60,28,C.sun,6)+[-44,-22,0,22,44].map(a=>circ(a,-18,4,C.red)).join('');
+  for(let i=0;i<candles;i++){const cx=-22+i*44/(candles-1);o+=rect(cx-3,-122,6,20,[C.blue,C.green,C.red,C.purple,C.orange][i%5],2)+P_(`M${cx},-136 Q${cx+6},-128 ${cx},-122 Q${cx-6},-128 ${cx},-136 Z`,C.sun)}
+  return G(x,y,s,o)}
+const bowl=(x,y,s,c=C.blue)=>G(x,y,s,ln('M8,-26 L22,-52','style="stroke-width:3"')+ell(23,-54,5,4,C.wood)+P_('M-24,-22 L24,-22 Q22,0 0,2 Q-22,0 -24,-22 Z',c)+ell(0,-22,24,5,C.cream)+circ(-14,-4,3,C.white)+circ(-2,-8,3,C.white)+circ(12,-5,3,C.white));
+const rollingPin=(x,y,s)=>G(x,y,s,rect(-8,-6,16,12,C.dwood,4)+rect(-30,-9,60,18,C.wood,8)+rect(30,-5,14,10,C.dwood,4)+rect(-44,-5,14,10,C.dwood,4));
+const oven=(x,y,w,h)=>rect(x,y,w,h,C.white,8)+rect(x+12,y+38,w-24,h-56,C.gray,6)+rect(x+20,y+46,w-40,h-72,C.dusk,4)+cookie(x+w/2-16,y+h-36,8)+cookie(x+w/2+16,y+h-36,8)+ln(`M${x+20},${y+32} L${x+w-20},${y+32}`,'style="stroke-width:4"')+[0,1,2,3].map(i=>circ(x+18+i*((w-36)/3),y+16,6,C.red)).join('');
+const easel=(x,y,s,inner='')=>G(x,y,s,P_('M-34,0 L-6,-160 L0,-160 L-26,0 Z',C.wood)+P_('M34,0 L6,-160 L0,-160 L26,0 Z',C.wood)+P_('M-3,0 L-2,-150 L2,-150 L3,0 Z',C.dwood)+rect(-44,-70,88,8,C.dwood,2)+rect(-50,-150,100,80,C.white,2)+inner);
+const paintPot=(x,y,c)=>rect(x-12,y-24,24,24,C.white,3)+ell(x,y-24,12,4,c)+P_(`M${x+4},${y-24} q2,8 0,12 q-3,-4 -2,-12 Z`,c)+rect(x-8,y-15,16,8,c,2);
+const brush=(x,y,rot,c,s=1)=>G(x,y,s,rect(-2.5,-34,5,34,C.wood,2)+rect(-3.5,-42,7,9,C.gray,1)+P_('M-3.5,-42 Q0,-56 3.5,-42 Z',c),rot);
+const palette=(x,y,s)=>G(x,y,s,P_('M-40,-4 Q-46,-34 -10,-38 Q30,-42 40,-16 Q46,6 20,8 Q8,8 10,20 Q10,34 -14,28 Q-38,22 -40,-4 Z',C.wood)+circ(4,6,6,C.white)+[[-24,-18,C.red],[-6,-26,C.sun],[14,-26,C.blue],[28,-12,C.green],[-26,4,C.purple],[-12,16,C.pink]].map(([a,b,c])=>circ(a,b,6.5,c)).join(''));
+const crayon=(x,y,rot,c,s=1)=>G(x,y,s,rect(-4.5,-26,9,26,c,1.5)+P_('M-4.5,-26 L0,-36 L4.5,-26 Z',c)+ln('M-4.5,-20 L4.5,-20 M-4.5,-6 L4.5,-6'),rot);
+const scissors=(x,y,s,rot=0)=>G(x,y,s,P_('M-3,-6 L-6,-40 L0,-8 Z',C.gray)+P_('M3,-6 L6,-40 L0,-8 Z',C.gray)+circ(-8,4,7,C.red)+circ(8,4,7,C.red)+circ(-8,4,3,C.white)+circ(8,4,3,C.white),rot);
+const glue=(x,y,s)=>G(x,y,s,P_('M-9,0 L-9,-24 Q-9,-28 -5,-28 L5,-28 Q9,-28 9,-24 L9,0 Z',C.white)+P_('M-4,-28 L0,-40 L4,-28 Z',C.orange)+rect(-7,-18,14,10,C.blue,2));
+const envelope=(x,y,w,h,rot=0)=>G(x,y,1,rect(-w/2,-h/2,w,h,C.white,2)+ln(`M${-w/2},${-h/2} L0,${h/6} L${w/2},${-h/2}`)+heart(0,h/6,.5,C.red),rot);
+const card=(x,y,w,h,rot,inner)=>G(x,y,1,rect(-w/2,-h/2,w,h,C.cream,3)+inner,rot);
+function bunting(x1,y1,x2,y2,n,sag=22,cols=[C.red,C.sun,C.blue,C.green,C.pink,C.orange]){const mx=(x1+x2)/2,my=(y1+y2)/2+sag,q=t=>[(1-t)**2*x1+2*(1-t)*t*mx+t*t*x2,(1-t)**2*y1+2*(1-t)*t*my+t*t*y2];
+  let s=ln(`M${x1},${y1} Q${mx},${my+sag} ${x2},${y2}`);
+  const qq=t=>[(1-t)**2*x1+2*(1-t)*t*mx+t*t*x2,(1-t)**2*y1+2*(1-t)*t*(my+sag)+t*t*y2];
+  for(let i=0;i<n;i++){const t=(i+.5)/n,[a,b]=qq(t-.38/n),[c,d]=qq(t+.38/n),[e,f]=qq(t);s+=P_(`M${a.toFixed(1)},${b.toFixed(1)} L${c.toFixed(1)},${d.toFixed(1)} L${e.toFixed(1)},${(f+20).toFixed(1)} Z`,cols[i%cols.length])}return s}
+function lights(x1,y1,x2,y2,n,sag=20){const qq=t=>[(1-t)**2*x1+2*(1-t)*t*(x1+x2)/2+t*t*x2,(1-t)**2*y1+2*(1-t)*t*((y1+y2)/2+sag*2)+t*t*y2];let s=ln(`M${x1},${y1} Q${(x1+x2)/2},${(y1+y2)/2+sag*2} ${x2},${y2}`);
+  for(let i=0;i<n;i++){const [a,b]=qq((i+.5)/n);s+=rect(a-2.5,b,5,4,C.gray,1)+ell(a,b+10,4.5,7,[C.sun,C.red,C.blue,C.green,C.pink][i%5])}return s}
+const balloon=(x,y,s,c)=>G(x,y,s,ln('M0,22 q-6,12 2,22 q8,10 0,24')+P_('M-3,22 L3,22 L0,16 Z',c)+ell(0,0,15,18,c)+ln('M-7,-8 q2,-6 7,-8'));
+const lantern=(x,y,c)=>ln(`M${x},${y-16} L${x},${y-30}`)+rect(x-8,y-16,16,5,C.dwood,2)+ell(x,y+4,16,14,c)+ln(`M${x-8},${y-8} Q${x-12},${y+4} ${x-8},${y+16} M${x+8},${y-8} Q${x+12},${y+4} ${x+8},${y+16}`)+rect(x-8,y+15,16,5,C.dwood,2)+ln(`M${x},${y+20} L${x},${y+28}`);
+const fence=(x,y,w)=>rect(x,y-32,w,7,C.white,2)+rect(x,y-16,w,7,C.white,2)+[...Array(Math.floor(w/24))].map((_,i)=>{const a=x+6+i*24;return P_(`M${a},${y} L${a},${y-40} L${a+7},${y-48} L${a+14},${y-40} L${a+14},${y} Z`,C.white)}).join('');
+const wateringCan=(x,y,s,c=C.blue)=>G(x,y,s,ln('M-10,-28 Q0,-44 12,-28','style="stroke-width:4"')+P_('M14,-14 L40,-30 L42,-26 L18,-6 Z',c)+ell(42,-29,4,6,c)+rect(-18,-28,36,28,c,5)+heart(0,-14,.5,C.white));
+const sunflower=(x,y,s)=>G(x,y,s,ln('M0,0 L0,-70','style="stroke-width:3"')+P_('M0,-30 q16,-12 24,-4 q-12,10 -24,4 Z',C.green)+P_('M0,-46 q-16,-12 -24,-4 q12,10 24,4 Z',C.green)+[...Array(12)].map((_,i)=>`<g transform="translate(0,-84) rotate(${i*30})">${ell(0,-16,5,9,C.sun)}</g>`).join('')+circ(0,-84,11,C.dwood)+[[-4,-88],[4,-86],[0,-80],[-5,-80],[5,-80]].map(([a,b])=>circ(a,b,1.4,C.trunk)).join(''));
+const butterfly=(x,y,s,c,rot=0)=>G(x,y,s,ell(-9,-6,9,8,c)+ell(9,-6,9,8,c)+ell(-7,7,6,6,lt(c,.3))+ell(7,7,6,6,lt(c,.3))+circ(-9,-6,2.6,C.white)+circ(9,-6,2.6,C.white)+ell(0,0,3,12,C.trunk)+ln('M-1,-11 q-4,-8 -8,-9 M1,-11 q4,-8 8,-9'),rot);
+const snail=(x,y,s)=>G(x,y,s,P_('M-26,0 Q-30,-10 -20,-10 L14,-10 Q20,-22 26,-18 L24,0 Z',C.mint)+ln('M18,-18 L16,-28 M22,-18 L24,-28')+circ(16,-29,2,C.mint)+circ(24,-29,2,C.mint)+circ(-4,-20,15,C.orange)+ln('M-4,-20 m-2,0 a2,2 0 1,1 4,0 a6,6 0 1,1 -10,0 a10,10 0 1,1 18,0')+K('circle','cx="21" cy="-14" r="1.4"'));
+const mushroom=(x,y,s)=>G(x,y,s,rect(-6,-16,12,16,C.cream,4)+P_('M-20,-14 Q-20,-38 0,-38 Q20,-38 20,-14 Z',C.red)+circ(-9,-26,3.5,C.white)+circ(6,-30,3,C.white)+circ(11,-20,2.6,C.white));
+const carrots=(x,y,n)=>[...Array(n)].map((_,i)=>{const a=x+i*30;return P_(`M${a},${y-2} q-10,-16 -6,-24 q6,8 6,22 q2,-16 10,-22 q2,10 -8,24 Z`,C.green)+P_(`M${a-7},${y} Q${a},${y-6} ${a+7},${y} L${a},${y+10} Z`,C.orange)}).join('');
+const birdhouse=(x,y)=>rect(x-4,y-80,8,80,C.dwood,2)+rect(x-18,y-116,36,38,C.sun,3)+P_(`M${x-26},${y-112} L${x},${y-136} L${x+26},${y-112} Z`,C.red)+K('circle',`cx="${x}" cy="${y-100}" r="6"`)+rect(x-6,y-88,12,4,C.dwood,1);
+function bird(x,y,s,c=C.orange,flip){return `<g transform="translate(${x},${y}) scale(${flip?-s:s},${s})" style="stroke-width:${(SW/s).toFixed(2)}">`+P_('M-14,-6 L-24,-12 L-22,0 Z',c)+ell(0,-6,14,10,c)+circ(11,-18,8,c)+P_('M18,-20 L26,-17 L18,-14 Z',C.sun)+K('circle','cx="13" cy="-20" r="1.6"')+P_('M-6,-8 Q2,-2 8,-8 Q2,-14 -6,-8 Z',lt(c,.4))+ln('M-2,4 L-3,9 M4,4 L5,9')+'</g>'}
+const drum=(x,y,s)=>G(x,y,s,rect(-30,-40,60,40,C.red,4)+ln('M-30,-36 L-18,-4 L-6,-36 L6,-4 L18,-36 L30,-4')+ell(0,-40,30,8,C.white)+ell(0,0,30,6,C.red)+ln('M-30,-40 L-30,0 M30,-40 L30,0'));
+const sticks=(x,y,s)=>G(x,y,s,ln('M-10,0 L-30,-30 M10,0 L30,-30','style="stroke-width:3"')+circ(-30,-30,3.5,C.wood)+circ(30,-30,3.5,C.wood));
+const xylo=(x,y,s)=>G(x,y,s,rect(-46,-12,92,8,C.dwood,2)+rect(-46,4,92,8,C.dwood,2)+[C.red,C.orange,C.sun,C.green,C.blue,C.purple].map((c,i)=>rect(-42+i*15,-18+i*2,12,32-i*4,c,3)).join('')+ln('M30,-20 L50,-44 M40,-14 L62,-36')+circ(50,-44,4,C.red)+circ(62,-36,4,C.red));
+const guitar=(x,y,s,rot=0)=>G(x,y,s,rect(-4,-78,8,48,C.dwood,2)+rect(-7,-90,14,14,C.dwood,3)+P_('M0,-34 Q-14,-36 -14,-22 Q-14,-12 -20,-6 Q-26,12 0,14 Q26,12 20,-6 Q14,-12 14,-22 Q14,-36 0,-34 Z',C.orange)+K('circle','cx="0" cy="-12" r="5"')+rect(-8,2,16,4,C.dwood,1)+ln('M-2,-88 L-2,4 M2,-88 L2,4'),rot);
+const maraca=(x,y,rot,c,s=1)=>G(x,y,s,rect(-2.5,0,5,20,C.wood,2)+ell(0,-8,9,12,c)+ln('M-8,-10 q8,4 16,0 M-7,-3 q7,4 14,0'),rot);
+const note=(x,y,s,c=C.purple)=>G(x,y,s,`<g transform="rotate(-20)">${ell(0,0,7,5,c)}</g>`+ln('M6,-2 L6,-30 Q14,-24 16,-16','style="stroke-width:2.6"'));
+const chest=(x,y,s)=>G(x,y,s,P_('M-50,-50 Q-50,-80 0,-80 Q50,-80 50,-50 Z',C.dwood)+rect(-50,-50,100,50,C.wood,4)+rect(-30,-80,10,80,C.sun,1)+rect(20,-80,10,80,C.sun,1)+rect(-7,-56,14,14,C.sun,2)+K('circle','cx="0" cy="-49" r="2"'));
+const crownItem=(x,y,s,c=C.sun)=>G(x,y,s,P_('M-18,0 L-22,-26 L-10,-14 L0,-30 L10,-14 L22,-26 L18,0 Z',c)+circ(0,-12,3.5,C.red)+circ(-11,-6,2.5,C.blue)+circ(11,-6,2.5,C.green));
+const topHat=(x,y,s,rot=0)=>G(x,y,s,ell(0,0,26,7,C.purple)+rect(-16,-38,32,38,C.purple,3)+rect(-16,-14,32,8,C.pink,1)+star(10,-26,5,C.sun),rot);
+const partyHat=(x,y,s,c=C.blue,rot=0)=>G(x,y,s,P_('M-14,0 L0,-40 L14,0 Q0,5 -14,0 Z',c)+circ(0,-41,5,C.sun)+ln('M-9,-12 L9,-16 M-5,-26 L5,-28'),rot);
+const wand=(x,y,s,rot=0)=>G(x,y,s,rect(-2,-6,4,40,C.purple,2)+star(0,-14,12,C.sun),rot);
+const mirror=(x,y,s)=>G(x,y,s,rect(-6,-10,12,10,C.dwood,2)+P_('M-26,-10 L26,-10 L20,0 L-20,0 Z',C.dwood)+ell(0,-70,36,56,C.dwood)+ell(0,-70,28,48,lt(C.lua,.5))+ln('M-14,-96 L-4,-106 M-16,-82 L2,-100'));
+const cape=(x,y,s,c=C.red)=>G(x,y,s,P_('M-12,-40 Q0,-46 12,-40 L34,0 Q0,10 -34,0 Z',c)+ln('M-6,-36 L-14,0 M6,-36 L14,0'));
+const jug=(x,y)=>P_(`M${x-10},${y} L${x-11},${y-24} Q${x},${y-30} ${x+11},${y-24} L${x+10},${y} Z`,C.lua)+P_(`M${x-10},${y-12} L${x+10},${y-12} L${x+10},${y} L${x-10},${y} Z`,C.orange)+ln(`M${x+11},${y-20} q8,4 0,12`);
+const box=(x,y,w,h,flaps=1)=>rect(x,y-h,w,h,C.tan,2)+(flaps?P_(`M${x},${y-h} L${x-10},${y-h-16} L${x+w*.45},${y-h-16} L${x+w*.5},${y-h} Z`,C.tan)+P_(`M${x+w},${y-h} L${x+w+10},${y-h-16} L${x+w*.55},${y-h-16} L${x+w*.5},${y-h} Z`,C.tan):'')+rect(x+w/2-6,y-h,12,h,C.cream,0)+ln(`M${x+10},${y-14} l10,0 M${x+w-24},${y-h+16} l12,0`);
+const gift=(x,y,s,c=C.blue,r=C.red)=>G(x,y,s,rect(-16,-28,32,28,c,3)+rect(-4,-28,8,28,r,1)+rect(-18,-34,36,8,c,2)+P_('M0,-34 Q-16,-48 -14,-36 Z',r)+P_('M0,-34 Q16,-48 14,-36 Z',r));
+const bunny=(x,y,s,c=C.white)=>G(x,y,s,ell(-9,-62,6,18,c)+ell(9,-62,6,18,c)+ell(-9,-62,2.8,12,C.pink)+ell(9,-62,2.8,12,C.pink)+ell(0,-14,18,20,c)+circ(16,-6,6,c)+circ(0,-42,16,c)+K('circle','cx="-6" cy="-45" r="2.5"')+K('circle','cx="6" cy="-45" r="2.5"')+ell(0,-38,3,2.2,C.pink)+circ(-11,-37,3,C.pink)+circ(11,-37,3,C.pink)+ln('M-3,-34 q3,3 6,0')+ell(-8,4,7,4,c)+ell(8,4,7,4,c));
+const hedgehog=(x,y,s)=>G(x,y,s,P_('M-30,0 L-34,-12 L-26,-14 L-30,-26 L-20,-24 L-20,-36 L-10,-30 L-4,-42 L4,-32 L12,-38 L14,-26 L24,-26 L20,-14 L28,-8 L22,0 Z',C.dwood)+P_('M8,0 Q6,-22 22,-22 Q38,-20 40,-6 Q40,0 30,0 Z',C.peach)+K('circle','cx="26" cy="-13" r="2.2"')+K('circle','cx="40" cy="-7" r="2.6"')+circ(22,-6,2.6,C.pink)+ell(-14,2,6,3,C.peach)+ell(14,2,6,3,C.peach));
+const duck=(x,y,s)=>G(x,y,s,P_('M-24,-14 Q-28,-30 -16,-26 Q-4,-22 8,-22 Q22,-22 22,-8 Q20,4 0,4 Q-22,4 -24,-14 Z',C.sun)+circ(10,-38,13,C.sun)+P_('M20,-38 Q32,-38 32,-33 Q30,-30 20,-32 Z',C.orange)+K('circle','cx="13" cy="-41" r="2"')+ln('M-10,-16 Q0,-6 8,-14')+P_('M-6,4 L-10,10 L-2,10 Z',C.orange)+P_('M6,4 L2,10 L10,10 Z',C.orange)+partyHat(6,-50,.45,C.green));
+function kite(x,y,s,c,plain){return G(x,y,s,P_('M0,-40 L30,0 L0,52 L-30,0 Z',c)+(plain?'':P_('M0,-40 L30,0 L0,0 Z',lt(c,.35))+P_('M0,0 L-30,0 L0,52 Z',lt(c,.35)))+ln('M0,-40 L0,52 M-30,0 L30,0')+ln('M0,52 q10,14 -2,26 q-12,12 4,26 q12,12 0,22')+[[2,64],[-2,90],[2,112]].map(([a,b],i)=>P_(`M${a},${b} l-9,-6 l0,12 Z M${a},${b} l9,-6 l0,12 Z`,[C.red,C.sun,C.blue][i])).join(''))}
+const sofa=(x,y,w)=>rect(x,y-110,w,70,C.teal,22)+rect(x-14,y-70,30,60,C.teal,12)+rect(x+w-16,y-70,30,60,C.teal,12);
+const sofaFront=(x,y,w)=>rect(x+10,y-50,w-20,36,lt(C.teal,.25),12)+rect(x+16,y-14,10,14,C.dwood,2)+rect(x+w-26,y-14,10,14,C.dwood,2);
+function ribbon(y,amp,ph,c,th=16){let top='',bot='';for(let i=0;i<=20;i++){const x=-10+i*21,v=Math.sin(i/20*Math.PI*2+ph)*amp;top+=(i?'L':'M')+x+','+(y+v).toFixed(1);bot=`L${x},${(y+v+th).toFixed(1)}`+bot}return P_(top+bot.replace(/^L/,'L')+'Z',c)}
+const spotlight=(x,y,dx)=>ln(`M${x},${y} L${x+dx-40},420 M${x},${y} L${x+dx+40},420`,'stroke-dasharray="4 8"');
+const medal=(x,y,s)=>G(x,y,s,P_('M-18,-70 L-4,-30 L-14,-28 L-26,-62 Z',C.blue)+P_('M18,-70 L4,-30 L14,-28 L26,-62 Z',C.red)+circ(0,-16,22,C.sun)+circ(0,-16,16,lt(C.sun,.4))+star(0,-16,11,C.sun));
+
+/* ============ balões, texto e atividades ============ */
+let lang='pt';
+const tx=o=>typeof o==='string'?o:o[lang];
+function bal(cx,y,ax,ay,o,fs=14){
+  const lines=tx(o).split('|'),w=Math.max(...lines.map(s=>s.length))*fs*.66+26,h=lines.length*fs*1.22+14;
+  const x=Math.min(Math.max(cx-w/2,8),392-w),up=ay<y,by=up?y:y+h,bx=Math.min(Math.max(ax,x+20),x+w-20);
+  return `<path d="M${bx-8},${by} L${ax},${ay} L${bx+8},${by} Z" class="b"/><rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(16,h/2)}" class="b"/><path d="M${bx-6.5},${up?by+1.5:by-1.5} L${bx+6.5},${up?by+1.5:by-1.5} L${bx},${up?by-3:by+3} Z" class="bs"/>`+
+    `<text font-size="${fs}" text-anchor="middle">`+lines.map((l,i)=>`<tspan x="${(x+w/2).toFixed(1)}" y="${(y+7+fs*.95+i*fs*1.22).toFixed(1)}">${l}</tspan>`).join('')+'</text>';
+}
+const fx=(x,y,o,size,rot,c)=>`<text class="fx r" data-c="${c}" x="${x}" y="${y}" font-size="${size}" text-anchor="middle" transform="rotate(${rot} ${x} ${y})" style="stroke-width:${SW}">${tx(o)}</text>`;
+function act(x,y,w,h,o,rx=14){const t=tx(o),fs=12.5,tw=t.length*fs*.64+34;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="r" data-c="#ffffff" style="stroke:none"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="d" style="stroke-width:2"/>`+
+    `<rect x="${x+w/2-tw/2}" y="${y-12}" width="${tw}" height="24" rx="12" class="b" style="stroke-width:2"/>`+crayon(x+w/2-tw/2+14,y+9,35,C.orange,.55)+`<text x="${x+w/2+8}" y="${y+4.5}" font-size="${fs}" text-anchor="middle">${t}</text>`}
+const TX=(x,y,o,fs,anchor='middle',cls='')=>`<text x="${x}" y="${y}" font-size="${fs}" text-anchor="${anchor}"${cls?` class="${cls}"`:''}>${tx(o)}</text>`;
+function wrap(t,max){const w=t.split(' '),out=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>max){out.push(cur);cur=x}else cur=(cur+' '+x).trim()}if(cur)out.push(cur);return out}
+
+/* ================= textos ================= */
+const T={
+  title:{pt:'O FESTIVAL|DAS CORES',en:'THE COLOR|FESTIVAL',es:'EL FESTIVAL DE|LOS COLORES'},
+  sub:{pt:'UMA AVENTURA DOS URSINHOS DO MORRO DO TREVO',en:'AN ADVENTURE OF THE LITTLE BEARS OF CLOVER HILL',es:'UNA AVENTURA DE LOS OSITOS DE LA COLINA DEL TRÉBOL'},
+  tag:{pt:'LIVRO DE COLORIR E CRIAR',en:'A BOOK TO COLOR AND CREATE',es:'LIBRO PARA COLOREAR Y CREAR'},
+  owner:{pt:'ESTE LIVRO PERTENCE A:',en:'THIS BOOK BELONGS TO:',es:'ESTE LIBRO ES DE:'},
+  me:{pt:'DESENHE VOCÊ AQUI',en:'DRAW YOURSELF HERE',es:'DIBÚJATE AQUÍ'},
+  meet:{pt:'CONHEÇA A TURMA!',en:'MEET THE GANG!',es:'¡CONOCE A LA PANDILLA!'},
+  you:{pt:'E VOCÊ?',en:'AND YOU?',es:'¿Y TÚ?'},
+  age:{pt:'4 A 8|ANOS',en:'AGES|4–8',es:'4 A 8|AÑOS'},
+};
+const names=['MEL','BENTO','LUA','PIPO'];
+const traits={pt:['ADORA CANTAR','FORTE E GENTIL','CURIOSA','PEQUENO E VELOZ'],en:['LOVES TO SING','STRONG AND KIND','CURIOUS','SMALL AND FAST'],es:['LE ENCANTA CANTAR','FUERTE Y AMABLE','CURIOSA','PEQUEÑO Y VELOZ']};
+
+/* ================= páginas (cena 400×460) ================= */
+const LB=(pt,en,es)=>({pt,en,es});
+const PG=[
+{ /* 1 título */ title:1, ill:'Folha de rosto: título em letras de balão; os quatro ursinhos em volta de uma paleta gigante, com pincéis, potes de tinta e estrelas.',
+  art:()=>{const L=tx(T.title).split('|');return `<text class="fx r" data-c="${C.red}" x="200" y="62" font-size="${L[0].length>12?40:50}" text-anchor="middle" style="stroke-width:${SW}">${L[0]}</text><text class="fx r" data-c="${C.blue}" x="200" y="118" font-size="${L[1].length>12?40:52}" text-anchor="middle" style="stroke-width:${SW}">${L[1]}</text>`+
+    TX(200,146,T.sub,tx(T.sub).length>44?10.5:12)+star(40,40,12)+star(362,46,10,C.pink)+star(30,128,8,C.blue)+star(372,124,9,C.green)+
+    palette(200,300,2.6)+brush(92,300,-30,C.red,1.4)+brush(312,296,28,C.blue,1.4)+
+    MEL(70,430,1.05,{pose:'wave'})+BEN(150,446,1.1,{pose:'cheer'})+LUA(252,446,1.0,{pose:'cheer'})+PIP(334,432,.9,{pose:'wave',flip:1})+
+    paintPot(30,452,C.purple)+paintPot(372,452,C.green)+flowers([[110,458,C.pink,.8],[295,458,C.orange,.8]])}},
+{ /* 2 pertence */ ill:'Atividade: "Este livro pertence a" com linha para o nome e uma moldura grande para a criança se desenhar. Mel e Pipo espiam pelas laterais.',
+  cap:T.owner, art:()=>ln('M60,26 L340,26','stroke-dasharray="2 6" style="stroke-width:2.4"')+act(50,64,300,300,T.me,26)+
+    MEL(36,262,1.0,{head:1})+PIP(368,330,.9,{head:1,flip:1})+star(70,410,12)+star(330,412,10,C.pink)+heart(200,412,1.4,C.red)+flowers([[120,452,C.purple],[160,456,C.pink],[240,456,C.orange],[280,452,C.blue]])+tufts([[90,456],[310,456]])},
+{ /* 3 turma */ cap:T.meet, ill:'Apresentação: retratos de Mel, Bento, Lua e Pipo em molduras com nome e característica, e uma moldura tracejada "E você?" para a criança.',
+  art:()=>[[100,72],[300,72],[100,226],[300,226]].map(([x,y],i)=>circ(x,y,54,[C.lilac,C.mint,C.peach,C.sky][i])+circ(x,y,54,'none').replace('class="r"','class="l"')+
+      [MEL,BEN,LUA,PIP][i](x,y+54,.95,{head:1})+`<text x="${x}" y="${y+80}" font-size="18" text-anchor="middle" class="h">${names[i]}</text><text x="${x}" y="${y+96}" font-size="11.5" text-anchor="middle">${traits[lang][i]}</text>`).join('')+
+    act(130,346,140,100,T.you,18)+heart(60,410,1.2,C.pink)+heart(340,410,1.2,C.red)+star(40,180,9)+star(360,180,9,C.blue)},
+{ /* 4 quarto */ cap:LB('BOM DIA! MEL ACORDOU CHEIA DE VONTADE DE BRINCAR.','GOOD MORNING! MEL WOKE UP READY TO PLAY.','¡BUENOS DÍAS! MEL DESPERTÓ CON GANAS DE JUGAR.'),
+  ill:'Quarto da Mel: cama com cobertor de bolinhas, travesseiro, prateleira com livros, pote e plantinha, quadro, abajur, tapete redondo, chinelos e blocos de letras. Mel se espreguiça na frente da janela.',
+  art:()=>room('#ffe6ef',C.wood,330)+win(232,62,120,112,sun(320,98,16))+frame(52,60,74,60,heart(89,92,1.3,C.red))+shelf(36,176,140)+books2(46,176)+jar(124,176,1,C.red)+pot(158,176,.7)+
+    rect(18,236,24,114,C.dwood,10)+rect(26,300,160,30,C.white,8)+rect(30,276,52,26,C.lua,12)+P_('M84,294 L186,294 L190,336 L84,336 Z',C.lilac)+[[100,306],[124,318],[148,304],[170,320],[110,326],[160,330]].map(([a,b])=>circ(a,b,4,C.white)).join('')+rect(30,330,10,22,C.dwood,2)+rect(172,330,10,22,C.dwood,2)+
+    rect(196,290,46,42,C.wood,4)+ln('M200,312 L238,312')+K('circle','cx="219" cy="302" r="2"')+K('circle','cx="219" cy="322" r="2"')+lamp(219,290)+
+    rug(250,408,124,30,C.pink)+ell(110,416,11,6,C.pink)+ell(134,420,11,6,C.pink)+
+    [['A',30,452,C.red],['B',62,452,C.blue],['C',46,424,C.sun]].map(([l,a,b,c])=>rect(a-14,b-28,28,28,c,4)+`<text x="${a}" y="${b-8}" font-size="18" text-anchor="middle" class="h">${l}</text>`).join('')+
+    MEL(296,418,1.3,{pose:'up',mood:'closed'})+mug(370,440,C.orange)},
+{ /* 5 sem cor */ cap:LB('MAS... O MORRO DO TREVO ESTAVA TODO BRANQUINHO! AS CORES SAÍRAM DE FÉRIAS.','BUT... CLOVER HILL WAS ALL WHITE! THE COLORS HAD GONE ON VACATION.','PERO... ¡LA COLINA DEL TRÉBOL ESTABA TODA BLANCA! LOS COLORES SE FUERON DE VACACIONES.'),
+  ill:'O morro inteiro sem cor: céu, morros, árvores, flores, casa-árvore e cerca brancos (no modo colorido continuam brancos). Os quatro ursinhos, coloridos, olham espantados com pontos de interrogação.',
+  art:()=>(sky()+cloud(80,60,.9)+cloud(300,44,.7)+hills()+tree(330,300,.9)+tree(375,288,.6)+treehouse(78,330,.78)+fence(150,352,250)+bush(360,372,.9)+flowers([[160,380,C.red],[190,390,C.purple],[30,386,C.pink],[370,396,C.orange]])+tufts([[230,390],[120,392]])).replace(/data-c="[^"]*"/g,'data-c="#ffffff"')+
+    MEL(110,450,1.05,{pose:'out',mood:'wow'})+BEN(196,452,1.15,{mood:'wow'})+LUA(278,450,1.0,{pose:'cheer',mood:'wow'})+PIP(352,452,.85,{mood:'wow'})+fx(110,300,'?',38,-10,C.red)+fx(196,286,'?',44,6,C.blue)+fx(282,300,'?',38,-6,C.green)+fx(354,322,'?',32,10,C.purple)},
+{ /* 6 ideia */ cap:LB('LUA TEVE UMA IDEIA: VAMOS FAZER UM FESTIVAL PARA CHAMAR AS CORES DE VOLTA!','LUA HAD AN IDEA: LET\'S THROW A FESTIVAL TO CALL THE COLORS BACK!','LUA TUVO UNA IDEA: ¡HAGAMOS UN FESTIVAL PARA LLAMAR A LOS COLORES!'),
+  ill:'Sala: os quatro em volta da mesa com toalha de corações. Lua, com uma lâmpada de ideia acima da cabeça, mostra um desenho do festival; lápis de cor e canecas na mesa. Janela, quadro e planta ao fundo.',
+  art:()=>room('#e9f4ff',C.wood,300)+win(34,54,104,90)+frame(292,52,76,62,`<g>${[C.red,C.sun,C.blue].map((c,i)=>P_(`M${306+i*6},104 A${24-i*6},${24-i*6} 0 0 1 ${354-i*6},104`,'none').replace('class="r"','class="l"')).join('')}</g>`)+pot(360,300,1)+
+    MEL(92,330,1.0,{pose:'cheer'})+LUA(170,322,1.08,{pose:'up'})+PIP(248,330,.82,{pose:'cheer'})+BEN(318,332,1.08,{pose:'wave',flip:1})+
+    G(170,190,1,ln('M0,-44 L0,-56 M-24,-34 L-32,-42 M24,-34 L32,-42 M-30,-12 L-40,-12 M30,-12 L40,-12')+P_('M-16,-6 Q-24,-34 0,-36 Q24,-34 16,-6 L8,4 L-8,4 Z',C.sun)+rect(-8,4,16,10,C.gray,2))+
+    table(40,330,320)+card(200,372,96,62,-4,sun(176,362,9)+flower(212,392,C.red,.6)+flower(228,392,C.purple,.6))+crayon(110,380,-60,C.red)+crayon(128,388,-80,C.blue)+crayon(270,380,70,C.green)+mug(310,372,C.sun)+mug(80,372,C.purple)},
+{ /* 7 convites */ cap:LB('PRIMEIRO, OS CONVITES. TESOURA, COLA E MUITO CAPRICHO!','FIRST, THE INVITATIONS. SCISSORS, GLUE AND LOTS OF CARE!','PRIMERO, LAS INVITACIONES. ¡TIJERAS, PEGAMENTO Y MUCHO CARIÑO!'),
+  ill:'Atividade: na parede, um convite grande em branco para a criança desenhar. Mel e Pipo atrás da mesa cheia de cartões, envelopes, tesoura, cola, lápis, corações e estrelas recortados.',
+  art:()=>rect(0,0,400,250,'#fff3d6')+bunting(0,14,400,14,10,8)+act(96,52,208,176,LB('DESENHE O SEU CONVITE','DRAW YOUR INVITATION','DIBUJA TU INVITACIÓN'),10)+
+    MEL(48,262,1.0,{pose:'wave'})+PIP(354,262,.86,{pose:'cheer',flip:1})+rect(0,240,400,220,C.wood)+ln('M0,240 L400,240 M0,300 L400,300 M0,370 L400,370','style="opacity:.5"')+
+    envelope(70,300,70,46,-8)+envelope(330,296,64,42,10)+card(190,316,80,56,6,heart(190,316,1.2,C.pink))+scissors(270,330,1,30)+glue(118,370,1.1)+crayon(220,384,80,C.purple)+crayon(244,396,60,C.sun)+crayon(260,380,95,C.blue)+
+    heart(60,400,1,C.red)+heart(320,410,.9,C.pink)+star(150,420,10)+star(350,370,9,C.blue)+star(40,350,8,C.green)+heart(200,430,.8,C.purple)+star(290,440,8,C.orange)},
+{ /* 8 faixa */ cap:LB('BENTO PINTA A FAIXA DO FESTIVAL. QUE NOME VOCÊ DARIA À FESTA?','BENTO PAINTS THE FESTIVAL BANNER. WHAT WOULD YOU NAME THE PARTY?','BENTO PINTA EL CARTEL DEL FESTIVAL. ¿QUÉ NOMBRE LE DARÍAS A LA FIESTA?'),
+  ill:'Atividade: uma faixa comprida pendurada na parede, em branco, para a criança escrever o nome do festival. Bento pinta com um pincel; potes de tinta, paleta e um cavalete com flor.',
+  art:()=>room('#eef9e8',C.wood,330)+ln('M30,30 L30,52 M370,30 L370,52')+P_('M14,52 L386,52 L370,92 L386,132 L14,132 L30,92 Z',C.white)+act(46,66,308,54,LB('ESCREVA O NOME AQUI','WRITE THE NAME HERE','ESCRIBE EL NOMBRE AQUÍ'),10)+
+    ell(160,430,130,22,C.cream)+BEN(130,424,1.35,{pose:'hold'})+(()=>{const [px,py]=paw(130,424,1.35,'hold',1);return brush(px+4,py+10,20,C.red,1.4)})()+
+    paintPot(214,446,C.red)+paintPot(250,452,C.sun)+paintPot(232,420,C.blue)+palette(70,440,.8)+easel(330,452,1.1,flower(330,-90,C.pink,1.6).replace(/translate\(330,-90\)/,'translate(0,-90)'))+frame(36,160,74,60,star(73,190,16,C.sun))+frame(124,176,56,70,heart(152,212,1.4,C.red))+shelf(222,214,150)+jar(244,214,1,C.red)+jar(272,214,1.1,C.blue)+[0,1,2].map(i=>brush(300+i*8,212,(i-1)*14,[C.green,C.sun,C.pink][i])).join('')+rect(292,190,28,24,C.white,3)+pot(350,214,.75)+star(200,170,10)+star(380,160,8,C.pink)+PIP(336,330,.7,{pose:'wave',flip:1})},
+{ /* 9 biscoitos */ cap:LB('NA COZINHA, MEL E PIPO FAZEM BISCOITOS. DECORE OS BISCOITOS DO SEU JEITO!','IN THE KITCHEN, MEL AND PIPO BAKE COOKIES. DECORATE THE COOKIES YOUR WAY!','EN LA COCINA, MEL Y PIPO HACEN GALLETAS. ¡DECORA LAS GALLETAS A TU MANERA!'),
+  ill:'Atividade: cozinha com forno, prateleira de potes, utensílios pendurados e janela. Mel abre a massa com o rolo; Pipo mexe a tigela. Na bandeja, seis biscoitos lisos (estrela, coração, círculo, ursinho, flor e lua) para a criança decorar.',
+  art:()=>room('#fff0e0','#f3d9b0',300)+[0,1,2,3,4,5,6,7].map(i=>rect(i*50,300,25,34,'#e8c99a')).join('')+shelf(160,70,200)+jar(186,70,1,C.red)+jar(222,70,1.1,C.blue)+jar(262,70,.9,C.green)+jar(300,70,1,C.purple)+jar(336,70,.8,C.orange)+
+    ln('M190,110 L340,110')+ln('M210,110 l0,14 M250,110 l0,14 M290,110 l0,14')+ell(210,140,8,12,C.gray)+ln('M210,128 l0,-4')+P_('M244,124 L256,124 L256,150 Q250,160 244,150 Z',C.wood)+G(290,140,1,ln('M0,-16 L0,-6')+ell(0,6,7,13,'none').replace('class="r"','class="l"')+ln('M-3,-6 q-4,12 3,24 M3,-6 q4,12 -3,24'))+
+    oven(16,170,120,140)+
+    MEL(210,300,1.05,{pose:'carry',armsFront:1})+PIP(326,300,.88,{pose:'carry',armsFront:1})+
+    rect(140,300,260,160,C.wood)+rollingPin(210,296,1)+bowl(326,300,.9)+rect(150,322,238,126,C.gray,12)+rect(158,330,222,110,C.white,8)+
+    G(196,360,1,star(0,0,22,C.tan))+G(270,360,1,heart(0,0,2.6,C.tan))+circ(344,360,20,C.tan)+
+    G(196,414,1,circ(0,0,15,C.tan)+circ(-13,-13,7,C.tan)+circ(13,-13,7,C.tan))+G(270,412,1,[0,1,2,3,4].map(i=>{const a=i*72*RAD-Math.PI/2;return circ(+(Math.cos(a)*10).toFixed(1),+(Math.sin(a)*10).toFixed(1),9,C.tan)}).join('')+circ(0,0,8,C.tan))+P_('M346,394 A20,20 0 1,0 356,432 A15,15 0 1,1 346,394 Z',C.tan)+
+    `<text x="269" y="456" font-size="11" text-anchor="middle">${tx(LB('DECORE!','DECORATE!','¡DECORA!'))}</text>`},
+{ /* 10 bolo */ cap:LB('E UM BOLO DE TRÊS ANDARES! QUANTAS VELINHAS VOCÊ CONTA?','AND A THREE-LAYER CAKE! HOW MANY CANDLES CAN YOU COUNT?','¡Y UN PASTEL DE TRES PISOS! ¿CUÁNTAS VELITAS CUENTAS?'),
+  ill:'Bolo de três andares com cinco velinhas no centro da mesa, cupcakes dos lados, bandeirinhas no alto. Bento coloca a cobertura com o saco de confeitar; Mel bate palmas; Lua e Pipo espiam embaixo.',
+  art:()=>rect(0,0,400,460,'#fde8ff')+bunting(0,20,400,20,9,14)+[[40,110],[360,120],[80,200],[330,220]].map(([a,b],i)=>star(a,b,7,[C.sun,C.blue,C.pink,C.green][i])).join('')+
+    BEN(70,330,1.2,{pose:'carry',armsFront:1,flip:1})+G(96,290,1,P_('M-10,-14 L14,-6 L4,12 Z',C.white)+rect(10,-12,8,6,C.gray,1),-30)+MEL(334,332,1.12,{pose:'cheer'})+
+    table(20,330,360,C.lua)+cake(200,326,1.25)+cupcake(56,328,1.1,C.pink)+cupcake(346,328,1.1,C.mint)+
+    LUA(120,470,.95,{pose:'reach'})+PIP(290,470,.85,{pose:'reach'})},
+{ /* 11 jardim */ cap:LB('LUA E PIPO COLHEM FLORES PARA ENFEITAR A FESTA.','LUA AND PIPO PICK FLOWERS TO DECORATE THE PARTY.','LUA Y PIPO RECOGEN FLORES PARA DECORAR LA FIESTA.'),
+  ill:'Jardim: cerca branca, girassóis altos, canteiro de cenouras, casinha de passarinho, borboletas, caracol e cogumelo. Pipo rega as flores com o regador; Lua segura um buquê.',
+  art:()=>sky()+sun(340,58,24)+cloud(70,54,.8)+cloud(220,34,.55)+hills()+sunflower(40,330,1.1)+sunflower(90,336,.9)+sunflower(362,330,1.15)+fence(0,346,400)+birdhouse(310,330)+bird(310,210,.6,C.blue)+
+    butterfly(150,150,1,C.pink,-10)+butterfly(260,120,.9,C.purple,12)+butterfly(200,230,.8,C.orange,-6)+
+    carrots(20,420,4)+mushroom(374,438,1.1)+snail(160,446,.9)+flowers([[230,440,C.red],[250,452,C.purple],[372,404,C.pink],[140,400,C.blue]])+
+    PIP(110,418,1.0,{pose:'out'})+(()=>{const [px,py]=paw(110,418,1,'out',1);return wateringCan(px+18,py+14,1)+ln(`M${px+60},${py-10} l8,14 M${px+66},${py-14} l12,10 M${px+56},${py-4} l6,16`,'stroke-dasharray="2 5"')})()+
+    LUA(278,428,1.1,{pose:'carry',armsFront:1})+flower(272,414,C.red,.8)+flower(284,410,C.sun,.8)+flower(278,418,C.purple,.8)},
+{ /* 12 música */ cap:LB('HORA DE ENSAIAR A MÚSICA: TUM, TUM, PLIM, PLIM!','TIME TO PRACTICE THE SONG: BOOM, BOOM, PLINK, PLINK!','HORA DE ENSAYAR LA CANCIÓN: ¡PUM, PUM, PLIN, PLIN!'),
+  ill:'Sala de música: Bento no tambor, Lua no violão, Mel no xilofone e Pipo com maracas em cima de uma caixa. Notas musicais flutuam; tapete listrado e cortinas.',
+  art:()=>room('#e8f0ff',C.wood,320)+win(150,40,100,80)+[[40,80,C.red],[350,70,C.blue],[90,170,C.green],[310,170,C.orange],[200,180,C.pink],[370,250,C.purple]].map(([a,b,c])=>note(a,b,1.2,c)).join('')+
+    rect(20,380,360,70,C.peach,10)+ln('M20,400 L380,400 M20,430 L380,430')+
+    box(170,322,60,40,0)+PIP(200,284,.82,{pose:'cheer'})+(()=>{const a=paw(200,284,.82,'cheer',1),b=paw(200,284,.82,'cheer',-1);return maraca(a[0]+2,a[1]-6,20,C.green,.9)+maraca(b[0]-2,b[1]-6,-20,C.red,.9)})()+
+    BEN(80,404,1.2,{pose:'cheer'})+drum(80,452,1.2)+sticks(80,372,.9)+
+    LUA(320,404,1.15,{pose:'carry',armsFront:1})+guitar(322,410,1,-30)+
+    MEL(200,416,1.0,{pose:'carry',armsFront:1})+xylo(200,440,1)},
+{ /* 13 fantasias */ cap:LB('NO BAÚ TEM CHAPÉUS, CAPAS E COROAS. CRIE UMA FANTASIA PARA O PIPO!','THE TRUNK IS FULL OF HATS, CAPES AND CROWNS. DESIGN A COSTUME FOR PIPO!','EN EL BAÚL HAY SOMBREROS, CAPAS Y CORONAS. ¡CREA UN DISFRAZ PARA PIPO!'),
+  ill:'Atividade: Pipo grande no centro, sem acessórios, para a criança desenhar a fantasia. Ao redor: baú aberto com capas, chapéus e coroa, espelho, varinha de estrela; Mel experimenta uma coroa.',
+  art:()=>room('#fff6e0',C.wood,330)+act(110,20,180,404,LB('DESENHE A FANTASIA','DRAW THE COSTUME','DIBUJA EL DISFRAZ'),22)+
+    bear(200,410,2.05,{c:C.pipo,pose:'out'})+
+    chest(64,440,.9)+cape(40,380,.8,C.red)+topHat(80,372,.7,-12)+partyHat(36,346,.8,C.green,-20)+crownItem(70,320,.9)+wand(30,270,1,-20)+
+    mirror(350,440,1)+MEL(342,330,.7,{hat:'crown',pose:'wave',flip:1})+star(360,60,10)+star(40,80,9,C.pink)+heart(370,180,1,C.red)},
+{ /* 14 vento */ cap:LB('DE REPENTE... VUUUSH! UM VENTO FORTE LEVOU AS BANDEIRINHAS!','SUDDENLY... WHOOSH! A STRONG WIND BLEW THE FLAGS AWAY!','DE PRONTO... ¡FIUUU! ¡UN VIENTO FUERTE SE LLEVÓ LAS BANDERITAS!'),
+  ill:'Ventania: bandeirinhas, folhas e o boné do Bento voando pelo céu com linhas de vento em espiral. Os quatro correm atrás com os braços para cima. Onomatopeia VUUUSH.',
+  art:()=>sky()+cloud(330,60,.9)+hills()+tree(40,330,.9)+ln('M20,150 Q120,110 200,150 Q250,176 230,196 Q210,210 200,190 M60,250 Q160,220 260,250 Q320,268 300,290 Q284,300 276,284 M150,80 Q240,50 330,100','style="stroke-width:2.4"')+
+    [[120,120,20,C.red],[170,90,-30,C.sun],[240,130,40,C.blue],[300,170,-10,C.green],[200,210,60,C.pink],[340,240,20,C.orange],[90,200,-40,C.purple]].map(([a,b,r,c])=>G(a,b,1,P_('M-12,-8 L12,-8 L0,14 Z',c),r)).join('')+
+    [[260,80,30],[150,180,-20],[360,140,60]].map(([a,b,r])=>G(a,b,1,P_('M0,-10 Q10,0 0,12 Q-10,0 0,-10 Z',C.green)+ln('M0,-10 L0,12'),r)).join('')+
+    G(290,210,1,P_('M-25,4 Q-25,-22 0,-22 Q25,-22 25,4 Q0,-4 -25,4 Z',C.orange)+P_('M10,0 Q32,-4 40,4 Q30,10 8,6 Z',C.orange),25)+
+    fx(300,330,LB('VUUUSH!','WHOOSH!','¡FIUUU!'),36,-8,C.lua)+
+    MEL(90,440,1.0,{pose:'up',mood:'wow'})+BEN(170,446,1.12,{pose:'reach',mood:'wow',acc:'none'})+LUA(250,440,.98,{pose:'up',mood:'wow'})+PIP(330,446,.82,{pose:'reach',mood:'wow'})},
+{ /* 15 pipas */ cap:LB('PIPO NÃO DESANIMOU E TEVE UMA IDEIA...','PIPO DIDN\'T GIVE UP AND HAD AN IDEA...','PIPO NO SE RINDIÓ Y TUVO UNA IDEA...'),
+  ill:'Atividade: as bandeirinhas viram pipas! Três pipas no céu presas aos ursinhos no morro; a maior está em branco para a criança desenhar. Balão de fala do Pipo: "Vamos fazer pipas!".',
+  art:()=>sky()+sun(50,52,22)+cloud(330,40,.7)+hills()+flowers([[30,420,C.red],[380,416,C.pink],[200,450,C.purple]])+
+    kite(110,120,.9,C.red)+kite(330,150,.8,C.green)+G(220,110,1,'')+kite(215,96,1.25,C.white,1)+act(184,60,62,72,LB('DESENHE','DRAW','DIBUJA'),6).replace(/<rect x="184" y="60"[^>]*class="r"[^>]*\/>/,'')+
+    MEL(80,420,1.0,{pose:'hold'})+ln('M96,368 L110,170')+BEN(170,432,1.1,{pose:'cheer'})+PIP(250,426,.9,{pose:'hold'})+ln('M262,384 L215,216')+LUA(330,428,1.0,{pose:'hold'})+ln('M346,384 L330,196')+
+    bal(150,250,240,352,LB('VAMOS FAZER|PIPAS!','LET\'S MAKE|KITES!','¡HAGAMOS|COMETAS!'))},
+{ /* 16 palco */ cap:LB('COM CAIXAS DE PAPELÃO, A TURMA MONTA UM PALCO.','WITH CARDBOARD BOXES, THE FRIENDS BUILD A STAGE.','CON CAJAS DE CARTÓN, LOS AMIGOS ARMAN UN ESCENARIO.'),
+  ill:'Caixas de papelão empilhadas viram um palco com torres. Bento carrega uma caixa, Lua pinta estrelas, Mel segura um rolo de fita e Pipo espia de dentro de uma caixa.',
+  art:()=>sky()+cloud(80,50,.8)+cloud(300,70,.6)+hills()+box(40,340,90,80)+box(130,340,140,60,0)+box(270,340,90,80)+box(50,260,70,56)+box(280,260,70,56)+P_('M50,204 L85,170 L120,204 Z',C.red)+P_('M280,204 L315,170 L350,204 Z',C.blue)+ln('M85,170 L85,150')+P_('M85,150 L104,156 L85,162 Z',C.sun)+ln('M315,170 L315,150')+P_('M315,150 L334,156 L315,162 Z',C.sun)+
+    star(200,300,12)+star(82,300,8,C.pink)+star(316,300,8,C.green)+
+    BEN(80,446,1.05,{pose:'carry',armsFront:1})+box(56,424,48,36)+LUA(200,446,1.0,{pose:'hold'})+(()=>{const [px,py]=paw(200,446,1,'hold',1);return brush(px,py+6,30,C.sun)})()+paintPot(240,452,C.sun)+
+    MEL(300,446,.95,{pose:'out'})+(()=>{const [px,py]=paw(300,446,.95,'out',1);return circ(px+8,py+4,10,C.lilac)+circ(px+8,py+4,4,C.white)})()+
+    PIP(368,438,.75,{head:1})+box(340,460,58,40,1)},
+{ /* 17 tudo pronto */ cap:LB('BALÕES, LANTERNAS E MESA CHEIA. TUDO PRONTO!','BALLOONS, LANTERNS AND A FULL TABLE. ALL SET!','GLOBOS, FAROLITOS Y LA MESA LLENA. ¡TODO LISTO!'),
+  ill:'Fim de tarde: varal de luzinhas e lanternas, cacho de balões, mesa comprida com bolo, cupcakes, biscoitos, jarra e frutas. Mel traz um prato de biscoitos; Bento amarra os balões.',
+  art:()=>sky(C.dusk)+sun(330,220,26)+hills()+lights(0,30,400,30,12,14)+lantern(80,92,C.red)+lantern(200,104,C.sun)+lantern(320,92,C.blue)+
+    [[40,160,C.red],[66,140,C.blue],[30,120,C.sun],[58,104,C.green],[86,118,C.pink]].map(([a,b,c])=>balloon(a,b,1,c)).join('')+
+    BEN(62,330,1.0,{pose:'hold'})+table(110,330,280,C.lilac)+cake(210,326,.75)+cupcake(150,328,.9)+cupcake(270,328,.9,C.mint)+G(330,326,1,P_('M-18,0 L18,0 L14,-10 L-14,-10 Z',C.white)+circ(-8,-16,7,C.red)+circ(6,-18,7,C.orange)+circ(0,-26,7,C.sun))+jug(370,328)+
+    MEL(220,456,1.0,{pose:'carry',armsFront:1})+ell(220,438,28,7,C.white)+cookie(206,432,7)+cookie(224,430,7)+cookie(214,424,6)+gift(340,454,1.2,C.purple,C.sun)+gift(370,456,.9,C.red,C.green)},
+{ /* 18 convidados */ cap:LB('OS AMIGOS DO BOSQUE CHEGARAM PARA A FESTA!','THE FOREST FRIENDS ARRIVED FOR THE PARTY!','¡LOS AMIGOS DEL BOSQUE LLEGARON A LA FIESTA!'),
+  ill:'Chegada dos convidados: coelhinha com presente, porco-espinho, patinho de chapéu de festa, passarinho e caracol. Mel e Bento recebem todos acenando, sob bandeirinhas e balões.',
+  art:()=>sky()+cloud(200,40,.7)+hills()+bunting(0,70,400,70,10,16)+balloon(30,150,1,C.red)+balloon(370,160,1,C.blue)+balloon(350,130,.9,C.sun)+tree(380,330,.7,1)+
+    MEL(60,430,1.0,{pose:'wave'})+BEN(130,436,1.1,{pose:'wave',flip:1})+
+    bunny(210,446,1.15,C.white)+gift(240,430,.8,C.pink,C.blue)+hedgehog(290,448,1.0)+duck(354,448,1.0)+bird(260,250,.8,C.blue,1)+bird(310,220,.7,C.orange,1)+snail(180,450,.7)+flowers([[20,456,C.pink],[100,458,C.purple]])},
+{ /* 19 show */ cap:LB('NO PALCO, A TURMA CANTA BEM ALTO. A PLATEIA BATE PALMAS!','ON STAGE, THE FRIENDS SING OUT LOUD. THE CROWD CLAPS!','EN EL ESCENARIO, LOS AMIGOS CANTAN BIEN FUERTE. ¡EL PÚBLICO APLAUDE!'),
+  ill:'Show no palco de caixas com cortinas vermelhas e holofotes: Mel canta, Bento no tambor, Lua no violão, Pipo nas maracas. Na plateia, de costas: coelhinha, patinho e porco-espinho.',
+  art:()=>rect(0,0,400,460,C.night)+star(40,40,7)+star(360,36,8)+star(200,24,6)+spotlight(30,10,140)+spotlight(370,10,-140)+
+    P_('M0,0 L70,0 Q50,120 80,330 L0,330 Z',C.red)+P_('M400,0 L330,0 Q350,120 320,330 L400,330 Z',C.red)+ln('M20,0 Q16,160 30,330 M44,0 Q34,160 56,330 M380,0 Q384,160 370,330 M356,0 Q366,160 344,330')+
+    rect(60,330,280,40,C.tan,2)+ln('M130,330 L130,370 M200,330 L200,370 M270,330 L270,370')+
+    BEN(120,320,.95,{pose:'cheer',mood:'sing'})+drum(120,328,.9)+MEL(200,322,1.0,{pose:'up',mood:'sing'})+LUA(270,320,.95,{pose:'carry',armsFront:1,mood:'sing'})+guitar(272,326,.8,-30)+PIP(330,322,.75,{pose:'cheer',mood:'sing'})+
+    note(170,170,1,C.sun)+note(230,150,1.1,C.pink)+note(300,190,.9,C.green)+
+    bunny(80,470,1.1,C.white)+duck(200,476,1.15)+hedgehog(320,470,1.1)},
+{ /* 20 as cores voltam */ cap:LB('E AS CORES VOLTARAM, DANÇANDO PELO CÉU! PINTE O MORRO COM TODAS ELAS.','AND THE COLORS CAME BACK, DANCING IN THE SKY! COLOR THE HILL WITH ALL OF THEM.','¡Y LOS COLORES VOLVIERON, BAILANDO POR EL CIELO! PINTA LA COLINA CON TODOS.'),
+  ill:'O grande momento: faixas de cores em ondas atravessam o céu, sol, borboletas e flores por todo lado; casa-árvore e árvores. Os ursinhos pulam de alegria no centro.',
+  art:()=>sky()+sun(340,50,22)+[C.red,C.orange,C.sun,C.green,C.blue,C.purple].map((c,i)=>ribbon(80+i*16,22,i*.25,c)).join('')+hills()+treehouse(60,332,.7)+tree(350,300,.8,1)+
+    butterfly(80,40,.9,C.pink)+butterfly(250,210,.8,C.blue,-10)+butterfly(160,220,.8,C.orange,8)+butterfly(370,200,.7,C.purple)+
+    flowers([[20,456,C.red],[50,446,C.purple],[120,452,C.pink],[180,458,C.orange],[230,450,C.blue],[300,456,C.red],[350,446,C.sun],[385,456,C.purple],[150,420,C.pink],[260,424,C.red]])+
+    MEL(140,410,1.0,{pose:'up'})+BEN(210,404,1.12,{pose:'cheer'})+LUA(280,410,.98,{pose:'up'})+PIP(330,398,.8,{pose:'cheer'})+star(120,280,8)+star(300,290,8,C.pink)},
+{ /* 21 dança */ cap:LB('À NOITE, TODOS DANÇAM DE MÃOS DADAS.','AT NIGHT, EVERYONE DANCES HAND IN HAND.','POR LA NOCHE, TODOS BAILAN DE LA MANO.'),
+  ill:'Noite estrelada com lua, luzinhas e lanternas. Uma roda de dança: os quatro ursinhos, a coelhinha e o patinho de mãos dadas na grama.',
+  art:()=>sky(C.night)+moon(330,70)+[[40,40,7],[120,80,5],[220,40,6],[380,140,5],[180,120,4],[60,150,5]].map(([a,b,r])=>star(a,b,r)).join('')+hills('#3c7d4e','#4f9a5a')+lights(0,190,400,190,10,10)+lantern(110,236,C.red)+lantern(290,236,C.sun)+
+    bunny(56,436,1.0,C.white)+MEL(118,426,.95,{pose:'hug',mood:'closed'})+BEN(190,432,1.05,{pose:'hug',mood:'closed'})+LUA(262,426,.95,{pose:'hug',mood:'closed'})+PIP(326,430,.8,{pose:'hug',mood:'closed'})+duck(372,440,.9)+note(200,300,1,C.sun)+note(100,320,.9,C.pink)+note(310,300,.9,C.blue)},
+{ /* 22 pijama */ cap:LB('DE PIJAMA, A TURMA OLHA OS DESENHOS DO DIA. QUE DIA COLORIDO!','IN PAJAMAS, THE FRIENDS LOOK AT THE DAY\'S DRAWINGS. WHAT A COLORFUL DAY!','EN PIJAMA, LOS AMIGOS MIRAN LOS DIBUJOS DEL DÍA. ¡QUÉ DÍA TAN COLORIDO!'),
+  ill:'Atividade: sala aconchegante à noite. Na parede, quadros com desenhos do dia e duas molduras vazias para a criança desenhar. Os quatro de pijama e touca no sofá, com cobertor; canecas de chocolate na mesinha.',
+  art:()=>room('#e6e9ff','#d9b38c',330)+win(300,40,80,70,moon(352,74)+star(318,60,5)+star(334,96,4))+
+    frame(20,30,80,64,sun(60,62,14))+frame(110,24,70,80,flower(145,92,C.red,1.4))+act(196,30,86,76,LB('SEU DESENHO','YOUR DRAWING','TU DIBUJO'),6)+act(30,124,110,78,LB('SEU DESENHO','YOUR DRAWING','TU DIBUJO'),6)+frame(160,126,90,70,kite(205,150,.45,C.red))+frame(268,130,90,66,heart(313,163,1.6,C.pink))+
+    sofa(30,400,340)+MEL(90,354,.85,{hat:'pj',pjc:C.pink,pjs:1,acc:'none',mood:'closed'})+BEN(170,356,.95,{hat:'pj',pjc:C.blue,pjs:1,acc:'none'})+LUA(250,354,.85,{hat:'pj',pjc:C.lilac,pjs:1})+PIP(320,356,.72,{hat:'pj',pjc:C.green,pjs:1,acc:'none',mood:'closed'})+
+    sofaFront(30,400,340)+
+    rect(150,420,100,10,C.wood,3)+rect(160,430,8,30,C.dwood)+rect(232,430,8,30,C.dwood)+mug(180,420,C.red)+mug(220,420,C.blue)},
+{ /* 23 seu festival */ cap:LB('AGORA É A SUA VEZ: DESENHE O SEU FESTIVAL!','NOW IT\'S YOUR TURN: DRAW YOUR OWN FESTIVAL!','AHORA TE TOCA A TI: ¡DIBUJA TU PROPIO FESTIVAL!'),
+  ill:'Atividade livre: moldura grande para a criança desenhar o próprio festival, com bandeirinhas no alto, balões nos cantos e os ursinhos espiando embaixo.',
+  art:()=>act(20,20,360,370,LB('MEU FESTIVAL','MY FESTIVAL','MI FESTIVAL'),26)+bunting(24,40,376,40,11,10)+balloon(44,120,.9,C.red)+balloon(356,124,.9,C.blue)+
+    MEL(60,470,.9,{head:1})+BEN(150,474,.95,{head:1})+LUA(250,470,.9,{head:1})+PIP(340,468,.8,{head:1})},
+{ /* 24 certificado */ cap:LB('CERTIFICADO DE ARTISTA DO MORRO DO TREVO','CLOVER HILL ARTIST CERTIFICATE','CERTIFICADO DE ARTISTA DE LA COLINA DEL TRÉBOL'),
+  ill:'Certificado: moldura de estrelas e corações, linha para o nome da criança, medalha e os quatro ursinhos comemorando.',
+  art:()=>rect(10,10,380,440,C.cream,24)+rect(24,24,352,412,C.white,16)+[...Array(9)].map((_,i)=>star(40+i*40,24,8,[C.red,C.sun,C.blue][i%3])+star(40+i*40,436,8,[C.green,C.pink,C.orange][i%3])).join('')+
+    medal(200,150,1.6)+TX(200,186,LB('ESTE CERTIFICADO É DE:','THIS CERTIFICATE GOES TO:','ESTE CERTIFICADO ES PARA:'),16)+ln('M70,232 L330,232','stroke-dasharray="2 6" style="stroke-width:2.4"')+
+    TX(200,266,LB('QUE PINTOU, CRIOU E ESPALHOU CORES!','WHO COLORED, CREATED AND SPREAD COLORS!','¡QUE PINTÓ, CREÓ Y LLENÓ TODO DE COLOR!'),15)+
+    MEL(90,410,.9,{pose:'cheer'})+BEN(165,414,1.0,{pose:'cheer'})+LUA(240,410,.9,{pose:'cheer'})+PIP(310,410,.78,{pose:'cheer'})+heart(360,400,1,C.red)+heart(40,400,1,C.pink)}
+];
+
+/* ================= montagem da página 850×1100 ================= */
+const SC=1.8,OX=65,OY=200;
+function pageSVG(p,i){
+  const n=i+1;let top='';
+  if(!p.title&&p.cap){const lines=wrap(tx(p.cap),34);const fs=lines.length>2?28:31;top=`<text font-size="${fs}" text-anchor="middle" class="cap">`+lines.map((l,j)=>`<tspan x="425" y="${(lines.length>2?84:100)+j*fs*1.22}">${l}</tspan>`).join('')+'</text>';}
+  const framed=!p.title&&![2,3,23,24].includes(n);
+  const scene=`<g transform="translate(${OX},${p.title?120:OY}) scale(${SC})" style="stroke-width:${SW}">`+(framed?`<clipPath id="cl${n}"><rect x="0" y="0" width="400" height="460" rx="20"/></clipPath><g clip-path="url(#cl${n})">${p.art()}</g><rect x="0" y="0" width="400" height="460" rx="20" class="l" style="stroke-width:3"/>`:p.art())+'</g>';
+  return `<svg viewBox="0 0 850 1100" class="pic" data-p="${n}" role="img" aria-label="${p.cap?tx(p.cap):tx(T.title).replace('|',' ')}"><rect width="850" height="1100" fill="#fff"/>${top}${scene}${n>1?`<text x="425" y="1052" font-size="20" text-anchor="middle">${n}</text>`:''}</svg>`;
+}
+
+/* ================= capa KDP (1/100 pol) ================= */
+const PAGES=48,SPINE=+(PAGES*0.002252*100).toFixed(1),BL=12.5,TW=850,TH=1100,KW=+(2*BL+2*TW+SPINE).toFixed(1),KH=TH+2*BL,SX=BL+TW,FX=SX+SPINE;
+const CT={
+  backH:{pt:'VAMOS TRAZER AS CORES DE VOLTA?',en:'SHALL WE BRING THE COLORS BACK?',es:'¿TRAEMOS DE VUELTA LOS COLORES?'},
+  blurb:{pt:'Certa manhã, o Morro do Trevo amanheceu todo branquinho: as cores saíram de férias! Mel, Bento, Lua e Pipo decidem fazer um festival para chamá-las de volta, com convites, biscoitos, música, fantasias e muita imaginação. Mas, para as cores voltarem de verdade, eles precisam da sua ajuda!',
+    en:'One morning, Clover Hill woke up all white: the colors had gone on vacation! Mel, Bento, Lua and Pipo decide to throw a festival to call them back, with invitations, cookies, music, costumes and lots of imagination. But to really bring the colors home, they need your help!',
+    es:'Una mañana, la Colina del Trébol amaneció toda blanca: ¡los colores se fueron de vacaciones! Mel, Bento, Lua y Pipo deciden hacer un festival para llamarlos, con invitaciones, galletas, música, disfraces y mucha imaginación. ¡Pero para que los colores vuelvan de verdad, necesitan tu ayuda!'},
+  bul:{pt:['24 páginas para colorir, com cenas cheias de detalhes','9 atividades para desenhar, decorar e inventar','Traço grosso e arredondado, fácil de pintar','Páginas impressas de um lado só'],
+    en:['24 pages to color, with scenes full of details','9 activities to draw, decorate and invent','Bold, rounded lines that are easy to color','Single-sided pages'],
+    es:['24 páginas para colorear, con escenas llenas de detalles','9 actividades para dibujar, decorar e inventar','Trazo grueso y redondeado, fácil de pintar','Páginas impresas por un solo lado']},
+  also:{pt:'TAMBÉM EM INGLÊS E ESPANHOL',en:'ALSO IN PORTUGUESE AND SPANISH',es:'TAMBIÉN EN PORTUGUÉS E INGLÉS'}
+};
+function kdpCover(){
+  const L=tx(T.title).split('|'),A=tx(T.age).split('|');
+  const W=(x,y,s,inner)=>`<g transform="translate(${x},${y}) scale(${s})" style="stroke-width:${(SW/1).toFixed(2)}">${inner}</g>`;
+  const bg=`<g style="stroke-width:${(SW*2.125).toFixed(2)}">`+rect(0,0,KW,KH,C.sky)+P_(`M0,712 Q300,610 620,690 Q900,590 1210,668 Q1500,610 ${KW},676 L${KW},${KH} L0,${KH} Z`,C.hill)+P_(`M0,912 Q420,858 868,896 Q1250,856 ${KW},890 L${KW},${KH} L0,${KH} Z`,C.grass)+'</g>';
+  const front=`<svg x="${FX}" y="${BL}" width="${TW}" height="${TH}" viewBox="0 0 400 518" overflow="visible" preserveAspectRatio="none"><g style="stroke-width:${SW}">`+
+    [C.red,C.orange,C.sun,C.green,C.blue,C.purple].map((c,i)=>`<g transform="translate(-20,0) scale(1.1,1)">${ribbon(196+i*14,16,i*.3,c,14)}</g>`).join('')+
+    sun(345,52,22)+cloud(220,32,.5)+
+    circ(54,56,34,C.orange)+`<text x="54" y="53" font-size="12.5" text-anchor="middle" class="h" style="fill:#fff">${A[0]}</text><text x="54" y="70" font-size="15" text-anchor="middle" class="h" style="fill:#fff">${A[1]}</text>`+
+    `<text class="fx r" data-c="${C.red}" x="208" y="124" font-size="${L[0].length>12?42:54}" text-anchor="middle" style="stroke-width:${SW}">${L[0]}</text><text class="fx r" data-c="${C.sun}" x="200" y="180" font-size="${L[1].length>12?44:58}" text-anchor="middle" style="stroke-width:${SW}">${L[1]}</text>`+
+    `<rect x="${200-tx(T.tag).length*4.4-16}" y="296" width="${tx(T.tag).length*8.8+32}" height="28" rx="14" class="b" style="stroke-width:${SW}"/><text x="200" y="315" font-size="13.5" text-anchor="middle">${tx(T.tag)}</text>`+
+    treehouse(372,410,.5)+palette(200,372,1.2)+brush(150,360,-30,C.red)+
+    MEL(70,476,1.0,{pose:'wave'})+BEN(150,482,1.1,{pose:'cheer'})+LUA(254,478,.98,{pose:'cheer'})+PIP(336,480,.85,{pose:'wave',flip:1})+
+    flowers([[20,500,C.pink],[110,506,C.purple],[200,506,C.orange],[296,504,C.red],[380,500,C.blue]])+butterfly(320,270,.8,C.pink)+butterfly(90,260,.7,C.purple,10)+'</g></svg>';
+  const back=`<svg x="${BL}" y="${BL}" width="${TW}" height="${TH}" viewBox="0 0 400 518" overflow="visible" preserveAspectRatio="none"><g style="stroke-width:${SW}">`+
+    lights(10,8,390,8,12,8)+
+    `<text x="200" y="76" font-size="${tx(CT.backH).length>28?19:22}" text-anchor="middle" class="h">${tx(CT.backH)}</text>`+
+    `<foreignObject x="26" y="90" width="348" height="232"><div xmlns="http://www.w3.org/1999/xhtml" style="font:700 12.4px/1.42 Andika,sans-serif;color:#1c1c1c;background:#ffffffee;border:2px solid #1c1c1c;border-radius:16px;padding:10px 14px"><p style="margin:0 0 8px">${tx(CT.blurb)}</p><ul style="margin:0;padding:0 0 0 16px;font-size:11px;line-height:1.55">${CT.bul[lang].map(b=>`<li>${b}</li>`).join('')}</ul><p style="margin:8px 0 0;font:800 11px Baloo\\ 2,sans-serif">${tx(CT.also)}</p></div></foreignObject>`+
+    LUA(60,470,.95,{pose:'wave'})+PIP(140,474,.8,{pose:'cheer'})+bunny(206,476,.9)+kite(150,390,.5,C.red)+ln('M150,418 L156,446')+
+    flowers([[24,500,C.red],[100,506,C.orange],[178,502,C.pink],[240,504,C.purple]])+
+    `<rect x="${400-11.8-94.1}" y="${518-11.8-56.5}" width="94.1" height="56.5" class="bs"/></g></svg>`;
+  const s=37.5,gd=`<g class="gd" fill="none" style="font-family:Andika;font-size:14px">`+
+    `<rect x="${BL}" y="${BL}" width="${KW-2*BL}" height="${TH}" stroke="#e00" stroke-width="2" stroke-dasharray="10 6"/>`+
+    `<line x1="${SX}" y1="0" x2="${SX}" y2="${KH}" stroke="#06f" stroke-width="2"/><line x1="${FX}" y1="0" x2="${FX}" y2="${KH}" stroke="#06f" stroke-width="2"/>`+
+    `<rect x="${BL+s}" y="${BL+s}" width="${TW-2*s}" height="${TH-2*s}" stroke="#0a0" stroke-width="2" stroke-dasharray="6 6"/><rect x="${FX+s}" y="${BL+s}" width="${TW-2*s}" height="${TH-2*s}" stroke="#0a0" stroke-width="2" stroke-dasharray="6 6"/>`+
+    `<rect x="${SX-225}" y="${KH-BL-145}" width="200" height="120" stroke="#e00" stroke-width="2" stroke-dasharray="4 4"/><text x="${SX-125}" y="${KH-BL-80}" text-anchor="middle" fill="#e00">código de barras</text>`+
+    `<text x="${SX/2}" y="${KH-2}" text-anchor="middle" fill="#e00">VERSO</text><text x="${FX+TW/2}" y="${KH-2}" text-anchor="middle" fill="#e00">FRENTE</text></g>`;
+  return `<svg viewBox="0 0 ${KW} ${KH}" class="pic" role="img" aria-label="Capa completa">${bg}${back}${front}${gd}</svg>`;
+}
+
+/* ================= interface ================= */
+const book=document.getElementById('book'),cnt=document.getElementById('cnt');
+let mode='color',pick=C.red,col={},undo=[],cur=0;
+try{const s=JSON.parse(localStorage.getItem('fdc-v1')||'{}');col=s.col||{};if(s.lang)lang=s.lang;if(s.mode)mode=s.mode}catch(e){}
+const save=()=>{try{localStorage.setItem('fdc-v1',JSON.stringify({col,lang,mode}))}catch(e){}};
+function render(){
+  document.documentElement.lang=lang==='pt'?'pt-BR':lang;
+  book.innerHTML=PG.map((p,i)=>`<div class="pg" id="pg${i+1}">${pageSVG(p,i)}</div><div class="blank"></div>`).join('');
+  paint();
+  document.getElementById('rot').innerHTML=PG.map((p,i)=>`<div><b>${i+1}</b><span><em>${p.cap?tx(p.cap):tx(T.title).replace('|',' ')}</em></span><span><i>${p.ill}</i></span></div>`).join('');
+  const k=document.getElementById('kdp');k.innerHTML=kdpCover();k.querySelectorAll('.r').forEach(e=>e.setAttribute('fill',e.dataset.c));
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  watch();
+}
+function paint(){book.querySelectorAll('svg.pic').forEach(svg=>{const p=svg.dataset.p;svg.querySelectorAll('.r').forEach((el,i)=>{el.dataset.i=i;el.setAttribute('fill',col[p+':'+i]||(mode==='full'?el.dataset.c:'#fff'))})})}
+book.addEventListener('click',e=>{const el=e.target.closest('.r');if(!el)return;const k=el.closest('svg').dataset.p+':'+el.dataset.i;undo.push([k,col[k]]);if(undo.length>300)undo.shift();
+  if(pick==='erase'){delete col[k];el.setAttribute('fill',mode==='full'?el.dataset.c:'#fff')}else{col[k]=pick;el.setAttribute('fill',pick)}save()});
+const PAL=[C.red,C.orange,C.sun,C.mel,C.grass,C.dgreen,C.lua,C.blue,C.purple,C.pipo,C.lilac,C.bento,C.gray,'#3a3a3a'];
+const pal=document.getElementById('pal');
+pal.innerHTML=PAL.map((c,i)=>`<button id="c${i}" data-c="${c}" style="background:${c}" aria-label="Cor ${i+1}" aria-pressed="${c===pick}"></button>`).join('')+`<button id="cer" class="er" data-c="erase" aria-pressed="false">Borracha</button><button id="undo" class="tool">Desfazer</button><button id="clr" class="tool">Limpar página</button>`;
+pal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='undo'){const u=undo.pop();if(u){if(u[1])col[u[0]]=u[1];else delete col[u[0]];paint();save()}return}
+  if(b.id==='clr'){Object.keys(col).forEach(k=>{if(k.split(':')[0]==String(cur+1))delete col[k]});paint();save();return}
+  pick=b.dataset.c;pal.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;save();render();go(cur,'auto')}));
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;save();paint();document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+document.getElementById('guias').addEventListener('change',e=>document.getElementById('kdp').classList.toggle('g',e.target.checked));
+const pages=()=>[...book.querySelectorAll('.pg')];
+function go(i,beh='smooth'){const ps=pages();i=Math.max(0,Math.min(ps.length-1,i));const el=ps[i];book.scrollTo({left:el.offsetLeft-(book.clientWidth-el.clientWidth)/2,behavior:beh})}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let io=null;
+function watch(){if(io)io.disconnect();io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){cur=pages().indexOf(en.target);cnt.textContent=`${cur+1} / ${pages().length}`}})},{root:book,threshold:.6});pages().forEach(p=>io.observe(p))}
+window.__book={kdp:{KW,KH},setLang:l=>{lang=l;render()},setMode:m=>{mode=m;paint()},reset:()=>{col={};paint()}};
+const start=d=>{if(d&&d.col){col=d.col;lang=d.lang||lang;mode=d.mode||mode}render()};
+window.claude?.hot?.snapshot?.(()=>({col,lang,mode}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
