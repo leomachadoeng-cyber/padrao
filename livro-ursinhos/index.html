@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Um dia de abraços</title>
+<meta name="claude:search" content="Livro infantil de quadrinhos para colorir com quatro ursinhos originais, Mel, Bento, Lua e Pipo, que passam um dia de brincadeiras no Morro do Trevo. São 14 páginas quadradas com desenhos de traço preto, balões de fala, texto em letra bastão e uma palavra por página para cobrir os pontinhos e aprender a ler. A criança pode colorir tocando nas áreas, trocar entre português, inglês e espanhol e ver a versão colorida. Parecido com livros de colorir para Amazon KDP e cartilhas de alfabetização.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f5f6b,#0a2c32);--bg2:light-dark(#0b4d57,#071f24);--ink:#fff;--acc:#ffd23f;--line:#1c1c1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Andika,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Baloo 2",Andika,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:14px}
+h3{font-size:22px;font-weight:800}
+header p{margin:8px 0 0;max-width:62ch;opacity:.92}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:18px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg span{font-size:14px;opacity:.85;margin-right:4px}
+button{font:700 16px/1 Andika,system-ui,sans-serif;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:2px solid #fff6;background:transparent;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:#1c1c1c;border-color:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.pal button{width:44px;height:44px;padding:0;border:3px solid #fff;box-shadow:0 2px 0 #0003}
+.pal button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:3px}
+.pal .er{background:#fff;color:#1c1c1c;font-size:13px;width:auto;padding:0 12px}
+.pal .tool{width:auto;padding:0 14px;border-color:#fff6;box-shadow:none}
+.book{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(5vw,16px) 18px;scrollbar-width:thin}
+.pg{flex:0 0 min(640px,86vw);aspect-ratio:1;scroll-snap-align:center;background:#fff;color:#1c1c1c;border-radius:6px;box-shadow:0 10px 30px #0006;container-type:inline-size;overflow:hidden;position:relative}
+.in{position:absolute;inset:0;padding:5cqw;display:flex;flex-direction:column;gap:2.6cqw}
+.pic{width:100%;display:block;border:.8cqw solid var(--line);border-radius:2.4cqw;background:#fff;touch-action:manipulation}
+.cover .pic{height:100%}
+.pic .r{stroke:var(--line);stroke-linejoin:round;stroke-linecap:round;cursor:pointer;transition:fill .15s}
+.pic .l{stroke:var(--line);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pic .k{fill:var(--line);stroke:none}
+.pic .w{fill:#fff;stroke:none}
+.pic .b{fill:#fff;stroke:var(--line);stroke-width:2.2}
+.pic .bs{fill:#fff;stroke:none}
+.pic text{pointer-events:none;font-family:Andika,sans-serif;font-weight:700;fill:var(--line);stroke:none}
+.pic text.fx{pointer-events:auto;font-family:"Baloo 2",sans-serif;font-weight:800;stroke:var(--line);stroke-width:2.2;paint-order:stroke;cursor:pointer}
+.pic text.fx.r{stroke-width:2.2}
+.txt{flex:1;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:3cqw;align-items:center}
+.nar{font-size:3.6cqw;line-height:1.28;font-weight:700;margin:0;letter-spacing:.02em}
+.nar.sm{font-size:3.15cqw}
+.wd{border:.45cqw dashed var(--line);border-radius:2.4cqw;padding:1.4cqw 1.8cqw;text-align:center}
+.wd small{display:block;font-size:2.2cqw;font-weight:700;letter-spacing:.04em}
+.syl{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:4.6cqw;line-height:1.1}
+.wd svg{width:100%;display:block}
+.num{position:absolute;bottom:1.6cqw;right:3cqw;font-size:2.4cqw;font-weight:700}
+.end .in{gap:1.6cqw}.end h3{font-size:5.4cqw;text-align:center;font-family:"Baloo 2",sans-serif}
+.end p{margin:0;text-align:center;font-size:2.8cqw;font-weight:700}
+.grid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw;padding-bottom:2cqw}
+.grid .wd{display:flex;flex-direction:column;justify-content:center;padding:1cqw}
+.grid .syl{font-size:3.4cqw}
+.nav{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:0 16px 8px}
+.nav output{min-width:120px;text-align:center;font-weight:700}
+.sec{background:var(--bg2)}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px}
+.cast article{background:#ffffff12;border-radius:14px;padding:16px}
+.cast svg{width:110px;height:110px;display:block;background:#fff;border-radius:50%;margin-bottom:10px}
+.cast p{margin:6px 0 0;font-size:16px}
+.rot{display:grid;gap:10px;counter-reset:p}
+.rot div{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid #ffffff2e}
+.rot b{font-family:"Baloo 2",sans-serif;font-size:26px;color:var(--acc);line-height:1}
+.rot i{font-style:normal;opacity:.85;font-size:15px}
+.rot em{font-style:normal;font-weight:700}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px 32px}
+.spec dl{margin:0}.spec dt{font-weight:700;color:var(--acc);margin-top:12px}.spec dd{margin:2px 0 0}
+.note{font-size:14px;opacity:.8;margin-top:18px}
+@media(max-width:600px){.rot div{grid-template-columns:44px minmax(0,1fr)}.rot div>:last-child{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.blank{display:none}
+@page{size:8.5in 8.5in;margin:0}
+@media print{
+  body{background:#fff}
+  header,section,.nav,.blank.blankhide{display:none!important}
+  .book{display:block;overflow:visible;padding:0;gap:0}
+  .pg{width:8.5in;height:8.5in;box-shadow:none;border-radius:0;break-after:page;margin:0}
+  .blank{display:block;width:8.5in;height:8.5in;break-after:page;background:#fff}
+}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Um dia de abraços</h1>
+    <p>Quadrinhos para ler e colorir, de 4 a 7 anos. Toque numa cor e depois numa parte do desenho. Cada página traz uma palavra para cobrir os pontinhos.</p>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Idioma do livro"><span>Idioma</span>
+        <button id="l-pt" data-lang="pt" aria-pressed="true">PT</button>
+        <button id="l-en" data-lang="en" aria-pressed="false">EN</button>
+        <button id="l-es" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <div class="seg" role="group" aria-label="Modo de visualização"><span>Ver</span>
+        <button id="m-color" data-mode="color" aria-pressed="true">Para colorir</button>
+        <button id="m-full" data-mode="full" aria-pressed="false">Colorido</button>
+      </div>
+    </div>
+    <div class="pal" id="pal" aria-label="Lápis de cor"></div>
+  </div>
+</header>
+
+<main>
+  <div class="book" id="book" aria-label="Páginas do livro"></div>
+  <div class="nav">
+    <button id="prev" aria-label="Página anterior">‹ Anterior</button>
+    <output id="cnt">1 / 14</output>
+    <button id="next" aria-label="Próxima página">Próxima ›</button>
+  </div>
+</main>
+
+<section class="band sec">
+  <div class="wrap">
+    <h2>Os amigos do Morro do Trevo</h2>
+    <div class="cast" id="cast"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Roteiro página a página</h2>
+    <p style="margin:-6px 0 14px;opacity:.85">Ilustração e texto de cada página, no idioma escolhido acima. A descrição da cena serve de guia para ilustrador ou gerador de imagens.</p>
+    <div class="rot" id="rot"></div>
+  </div>
+</section>
+
+<section class="band sec">
+  <div class="wrap">
+    <h2>Ficha para publicação</h2>
+    <div class="spec">
+      <dl>
+        <dt>Formato</dt><dd>Quadrado 8,5 × 8,5 pol (21,6 × 21,6 cm), sem sangria, margens internas de 0,5 pol.</dd>
+        <dt>Páginas</dt><dd>14: capa interna, 12 páginas de história e 1 página de palavras. Impresso só de um lado (verso em branco), o miolo fica com 28 páginas, acima do mínimo de 24 do KDP para brochura.</dd>
+        <dt>Traço</dt><dd>Contorno preto grosso e uniforme, áreas grandes e fechadas, fundo branco: fácil de colorir com giz de cera ou lápis.</dd>
+      </dl>
+      <dl>
+        <dt>Alfabetização</dt><dd>Texto todo em letra bastão (caixa alta), frases curtas, uma palavra-chave por página separada em sílabas e com letras pontilhadas para cobrir. Fonte Andika, desenhada para quem está aprendendo a ler.</dd>
+        <dt>Idiomas</dt><dd>Português, inglês e espanhol prontos. Para outro idioma, basta traduzir as falas, a narração e as 12 palavras; os desenhos não mudam.</dd>
+      </dl>
+      <dl>
+        <dt>Valores da história</dt><dd>Amizade, dividir, transformar um problema em brincadeira, ajudar quem precisa e demonstrar carinho.</dd>
+        <dt>Sugestão de título KDP</dt><dd>Um Dia de Abraços: quadrinhos para ler e colorir com os ursinhos do Morro do Trevo (4 a 7 anos).</dd>
+        <dt>Personagens</dt><dd>Originais, criados para este livro, sem ligação com desenhos ou marcas existentes.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+/* ---------- textos ---------- */
+const T = {
+  cover:{pt:'UM DIA DE|ABRAÇOS',en:'A DAY OF|HUGS',es:'UN DÍA DE|ABRAZOS'},
+  sub:{pt:'OS URSINHOS DO MORRO DO TREVO',en:'THE LITTLE BEARS OF CLOVER HILL',es:'LOS OSITOS DE LA COLINA DEL TRÉBOL'},
+  badge:{pt:'LER • COLORIR • BRINCAR',en:'READ • COLOR • PLAY',es:'LEER • COLOREAR • JUGAR'},
+  trace:{pt:'CUBRA E LEIA',en:'TRACE AND READ',es:'REPASA Y LEE'},
+  endH:{pt:'PALAVRAS QUE EU APRENDI',en:'WORDS I LEARNED',es:'PALABRAS QUE APRENDÍ'},
+  endP:{pt:'CUBRA OS PONTINHOS E LEIA EM VOZ ALTA.',en:'TRACE THE DOTS AND READ OUT LOUD.',es:'REPASA LOS PUNTITOS Y LEE EN VOZ ALTA.'},
+  cap:{pt:'CAPA',en:'COVER',es:'PORTADA'}
+};
+
+/* ---------- cores ---------- */
+const C={mel:'#f6c444',bento:'#b07a4f',lua:'#8ec5f2',pipo:'#f4a3c0',red:'#e5484d',orange:'#f28c28',teal:'#2bb3b1',green:'#5fbf5a',dgreen:'#3f9a4a',trunk:'#9a6a43',sky:'#bfe6ff',sun:'#ffd23f',grass:'#8fd16a',hill:'#6fc06a',purple:'#8e5cc8',blue:'#4a90e2',water:'#7cc4f0',night:'#2b3a78',moon:'#fff3b0',pink:'#ff9fb5',white:'#ffffff',gray:'#b8c2cc',dgray:'#8794a3',cream:'#fff1c9',rain:'#cfd8e3',bird:'#ffb84d'};
+const lt=(h,p=.55)=>{const n=parseInt(h.slice(1),16),f=c=>Math.round(c+(255-c)*p);return '#'+[n>>16,(n>>8)&255,n&255].map(f).map(v=>v.toString(16).padStart(2,'0')).join('')};
+
+/* ---------- primitivas ---------- */
+const R=(t,a,c)=>`<${t} ${a} class="r" data-c="${c}"/>`;
+const ln=(d,ex='')=>`<path d="${d}" class="l" ${ex}/>`;
+const K=(t,a)=>`<${t} ${a} class="k"/>`;
+const G=(x,y,s,inner)=>`<g transform="translate(${x},${y}) scale(${s})" style="stroke-width:${(2.4/s).toFixed(2)}">${inner}</g>`;
+
+/* ---------- ursinho ---------- */
+const POSE={down:[25,25],out:[95,95],up:[155,155],wave:[150,25],cheer:[130,130],hug:[105,105],hold:[165,25]};
+function arm(side,a,c){return `<g transform="translate(${side*19},-34) rotate(${-side*a})">${R('ellipse','cx="0" cy="13" rx="7.5" ry="15"',c)}</g>`}
+function head(o){
+  const c=o.c,l=lt(c);let s='';
+  s+=R('circle','cx="-19" cy="-82" r="10"',c)+R('circle','cx="19" cy="-82" r="10"',c);
+  if(!o.back) s+=R('circle','cx="-19" cy="-82" r="5"',l)+R('circle','cx="19" cy="-82" r="5"',l);
+  s+=R('circle','cx="0" cy="-60" r="26"',c);
+  if(o.acc==='cap') s+=R('path','d="M-25,-67 Q-25,-92 0,-92 Q25,-92 25,-67 Q0,-75 -25,-67 Z"',C.orange)+(o.back?'':R('path','d="M8,-71 Q30,-77 40,-69 Q30,-63 6,-65 Z"',C.orange))+R('circle','cx="0" cy="-91" r="3"',C.orange);
+  if(o.acc==='bow') s+=`<g transform="translate(-20,-88) rotate(-18)">${R('path','d="M0,0 L-13,-9 L-13,9 Z"',C.red)+R('path','d="M0,0 L13,-9 L13,9 Z"',C.red)+R('circle','cx="0" cy="0" r="4"',C.red)}</g>`;
+  if(o.back) return s;
+  s+=R('ellipse','cx="0" cy="-49" rx="12" ry="9"',l);
+  s+=R('circle','cx="-19" cy="-53" r="3.6"',C.pink)+R('circle','cx="19" cy="-53" r="3.6"',C.pink);
+  if(o.mood==='closed') s+=ln('M-13,-64 Q-9,-68 -5,-64')+ln('M5,-64 Q9,-68 13,-64');
+  else s+=K('circle','cx="-9" cy="-64" r="2.9"')+K('circle','cx="9" cy="-64" r="2.9"')+'<circle cx="-8" cy="-65" r="1" class="w"/><circle cx="10" cy="-65" r="1" class="w"/>';
+  if(o.acc==='glasses') s+=ln('M-16,-64 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0')+ln('M2,-64 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0')+ln('M-2,-65 L2,-65');
+  s+=K('ellipse','cx="0" cy="-54" rx="4.5" ry="3.2"');
+  if(o.mood==='wow') s+=K('ellipse','cx="0" cy="-45" rx="3" ry="3.8"');
+  else if(o.mood==='sad') s+=ln('M-5,-44 Q0,-48 5,-44');
+  else s+=ln('M0,-51 L0,-48 M-6,-48 Q-3,-44 0,-48 Q3,-44 6,-48');
+  return s;
+}
+function bear(x,y,s,o){
+  const c=o.c,l=lt(c),[ra,la]=POSE[o.pose||'down'];let b='';
+  if(!o.head){
+    b+=arm(1,ra,c)+arm(-1,la,c);
+    b+=R('ellipse','cx="-11" cy="6" rx="10" ry="9"',c)+R('ellipse','cx="11" cy="6" rx="10" ry="9"',c);
+    b+=R('ellipse','cx="0" cy="-18" rx="24" ry="27"',c);
+    if(o.back) b+=R('circle','cx="0" cy="-2" r="6"',l);
+    else b+=R('ellipse','cx="0" cy="-13" rx="14" ry="16"',l)+R('ellipse','cx="-11" cy="10" rx="5" ry="3.5"',l)+R('ellipse','cx="11" cy="10" rx="5" ry="3.5"',l);
+  }
+  b+=head(o);
+  if(o.acc==='scarf'&&!o.head) b+=R('path','d="M-21,-38 Q0,-28 21,-38 L22,-31 Q0,-21 -22,-31 Z"',C.teal)+R('path','d="M6,-29 L15,-8 L5,-7 L0,-27 Z"',C.sun)+ln('M7,-21 L12,-22 M9,-15 L13,-16');
+  const sc=o.flip?`scale(${-s},${s})`:`scale(${s})`;
+  return `<g transform="translate(${x},${y}) ${sc}" style="stroke-width:${(2.4/s).toFixed(2)}">${b}</g>`;
+}
+const MEL=(x,y,s,p={})=>bear(x,y,s,{c:C.mel,acc:'bow',...p});
+const BEN=(x,y,s,p={})=>bear(x,y,s,{c:C.bento,acc:'cap',...p});
+const LUA=(x,y,s,p={})=>bear(x,y,s,{c:C.lua,acc:'glasses',...p});
+const PIP=(x,y,s,p={})=>bear(x,y,s,{c:C.pipo,acc:'scarf',...p});
+
+/* ---------- cenário ---------- */
+const sky=(c=C.sky,h=280)=>R('rect',`x="0" y="0" width="400" height="${h}"`,c);
+const hills=(a=C.hill,b=C.grass)=>R('path','d="M0,190 Q90,150 190,182 Q290,140 400,178 L400,280 L0,280 Z"',a)+R('path','d="M0,228 Q120,205 240,224 Q330,212 400,226 L400,280 L0,280 Z"',b);
+function sun(x,y,r){let s='';for(let i=0;i<8;i++){const a=i*Math.PI/4,c=Math.cos(a),n=Math.sin(a);s+=ln(`M${(x+c*(r+6)).toFixed(1)},${(y+n*(r+6)).toFixed(1)} L${(x+c*(r+17)).toFixed(1)},${(y+n*(r+17)).toFixed(1)}`)}
+  return s+R('circle',`cx="${x}" cy="${y}" r="${r}"`,C.sun)+K('circle',`cx="${x-r*.3}" cy="${y-r*.15}" r="${r*.08}"`)+K('circle',`cx="${x+r*.3}" cy="${y-r*.15}" r="${r*.08}"`)+ln(`M${x-r*.32},${y+r*.2} Q${x},${y+r*.5} ${x+r*.32},${y+r*.2}`)}
+const CLOUD='M-36,12 Q-46,-4 -28,-8 Q-26,-28 -6,-24 Q4,-40 22,-26 Q40,-26 38,-6 Q50,4 38,12 Z';
+const cloud=(x,y,s,c=C.white)=>G(x,y,s,R('path',`d="${CLOUD}"`,c));
+const CROWN='M-56,10 Q-70,-20 -40,-30 Q-36,-58 -6,-52 Q16,-72 38,-46 Q66,-40 56,-10 Q70,16 42,24 Q16,36 -12,26 Q-44,36 -56,10 Z';
+const tree=(x,y,s)=>G(x,y,s,R('path','d="M-10,0 L-7,-60 L7,-60 L10,0 Z"',C.trunk)+`<g transform="translate(0,-88)">${R('path',`d="${CROWN}"`,C.dgreen)}${ln('M-30,-6 q6,-6 12,0 M14,-20 q6,-6 12,0 M-4,10 q6,-6 12,0')}</g>`);
+const bush=(x,y,s,c=C.green)=>G(x,y,s,R('path','d="M-32,0 Q-42,-18 -24,-24 Q-18,-40 0,-34 Q18,-42 26,-24 Q44,-18 34,0 Z"',c));
+function flower(x,y,c){let s=ln(`M${x},${y} L${x},${y-15}`);for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;s+=R('circle',`cx="${(x+Math.cos(a)*5.5).toFixed(1)}" cy="${(y-20+Math.sin(a)*5.5).toFixed(1)}" r="4.2"`,c)}return s+R('circle',`cx="${x}" cy="${y-20}" r="3.2"`,C.sun)}
+const tuft=(x,y)=>ln(`M${x},${y} l3,-9 l3,9 l3,-7 l3,7`);
+const flowers=a=>a.map(([x,y,c])=>flower(x,y,c)).join('');
+const tufts=a=>a.map(([x,y])=>tuft(x,y)).join('');
+function treehouse(x,y,s,win=C.cream){return G(x,y,s,
+  `<g transform="translate(0,-150) scale(1.6)" style="stroke-width:${(2.4/(s*1.6)).toFixed(2)}">${R('path',`d="${CROWN}"`,C.dgreen)}</g>`+
+  R('path','d="M-46,0 Q-36,-50 -38,-128 L38,-128 Q36,-50 46,0 Z"',C.trunk)+
+  ln('M-30,-60 q4,-10 0,-20 M28,-40 q-4,-10 0,-20')+
+  R('path','d="M-16,0 L-16,-34 Q0,-52 16,-34 L16,0 Z"',C.red)+K('circle','cx="9" cy="-18" r="2.2"')+
+  R('circle','cx="0" cy="-92" r="18"',win)+
+  R('path','d="M-60,0 Q-52,-8 -46,0 Z"',C.trunk)+R('path','d="M46,0 Q54,-8 62,0 Z"',C.trunk))}
+const drop=(x,y,s=1)=>G(x,y,s,R('path','d="M0,-8 Q6,0 0,4 Q-6,0 0,-8 Z"',C.water));
+const drops=a=>a.map(([x,y,s])=>drop(x,y,s||1)).join('');
+function rainbow(x,y,r,w){const cs=[C.red,C.orange,C.sun,C.green,C.blue];return cs.map((c,i)=>{const o=r-i*w,n=o-w;return R('path',`d="M${x-o},${y} A${o},${o} 0 0 1 ${x+o},${y} L${x+n},${y} A${n},${n} 0 0 0 ${x-n},${y} Z"`,c)}).join('')}
+const ball=(x,y,r)=>R('circle',`cx="${x}" cy="${y}" r="${r}"`,C.red)+R('path',`d="M${x-r*.35},${y-r*.94} Q${x+r*.25},${y} ${x-r*.35},${y+r*.94} Q${x-r*.1},${y} ${x-r*.35},${y-r*.94} Z"`,C.white)+R('path',`d="M${x+r*.55},${y-r*.83} Q${x+r*1.05},${y} ${x+r*.55},${y+r*.83} Q${x+r*.75},${y} ${x+r*.55},${y-r*.83} Z"`,C.white);
+function blanket(x,y){return R('path',`d="M${x-95},${y} L${x+95},${y} L${x+72},${y-30} L${x-72},${y-30} Z"`,C.red)+ln(`M${x-33},${y} L${x-25},${y-30} M${x+33},${y} L${x+25},${y-30} M${x-84},${y-15} L${x+84},${y-15}`)}
+const basket=(x,y)=>ln(`M${x-14},${y-18} Q${x},${y-40} ${x+14},${y-18}`,'style="stroke-width:3.5"')+R('path',`d="M${x-20},${y-18} L${x+20},${y-18} L${x+15},${y} L${x-15},${y} Z"`,C.orange)+ln(`M${x-18},${y-9} L${x+18},${y-9} M${x-6},${y-18} L${x-5},${y} M${x+6},${y-18} L${x+5},${y}`);
+const grapes=(x,y)=>[[0,0],[-6,-7],[6,-7],[0,-14],[-11,-14],[11,-14],[-5,-21],[5,-21]].map(([a,b])=>R('circle',`cx="${x+a}" cy="${y+b}" r="5"`,C.purple)).join('')+R('path',`d="M${x},${y-25} q8,-8 14,-2 q-6,6 -14,2 Z"`,C.green);
+const apple=(x,y)=>R('circle',`cx="${x}" cy="${y}" r="8"`,C.red)+ln(`M${x},${y-8} l1,-5`)+R('path',`d="M${x+1},${y-11} q6,-5 9,0 q-5,4 -9,0 Z"`,C.green);
+const jug=(x,y)=>R('path',`d="M${x-9},${y} L${x-10},${y-22} Q${x},${y-28} ${x+10},${y-22} L${x+9},${y} Z"`,C.lua)+R('path',`d="M${x-9},${y-12} L${x+9},${y-12} L${x+9},${y} L${x-9},${y} Z"`,C.orange);
+const puddle=(x,y,rx,ry)=>R('ellipse',`cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"`,C.water)+ln(`M${x-rx*.5},${y-2} q10,-4 20,0`);
+const leaf=(x,y,s)=>G(x,y,s,R('path','d="M-80,0 Q-72,-52 0,-58 Q72,-52 80,0 Q40,-12 0,-6 Q-40,-12 -80,0 Z"',C.green)+ln('M0,-56 L0,-6 M0,-40 L-36,-22 M0,-40 L36,-22 M0,-24 L-52,-8 M0,-24 L52,-8'));
+function bird(x,y,s,c=C.bird,flip){return `<g transform="translate(${x},${y}) scale(${flip?-s:s},${s})" style="stroke-width:${(2.4/s).toFixed(2)}">`+
+  R('path','d="M-14,-6 L-24,-12 L-22,0 Z"',c)+R('ellipse','cx="0" cy="-6" rx="14" ry="10"',c)+R('circle','cx="11" cy="-18" r="8"',c)+
+  R('path','d="M18,-20 L26,-17 L18,-14 Z"',C.orange)+K('circle','cx="13" cy="-20" r="1.6"')+R('path','d="M-6,-8 Q2,-2 8,-8 Q2,-14 -6,-8 Z"',lt(c,.4))+ln('M-2,4 L-3,9 M4,4 L5,9')+'</g>'}
+const nest=(x,y,s=1)=>G(x,y,s,R('path','d="M-22,-6 Q0,-12 22,-6 Q20,12 0,12 Q-20,12 -22,-6 Z"',C.trunk)+ln('M-18,0 L14,4 M-14,6 L18,-2 M-10,-6 L10,8'));
+const branch=(x,y,len)=>R('path',`d="M${x},${y-6} Q${x-len/2},${y-14} ${x-len},${y-6} L${x-len},${y} Q${x-len/2},${y-6} ${x},${y+6} Z"`,C.trunk);
+const moon=(x,y)=>R('path',`d="M${x},${y-26} A26,26 0 1,0 ${x+10},${y+24} A20,20 0 1,1 ${x},${y-26} Z"`,C.moon);
+function star(x,y,r){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;p+=(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+','+(y+Math.sin(a)*q).toFixed(1)}return R('path',`d="${p}Z"`,C.sun)}
+
+/* ---------- balões e onomatopeias ---------- */
+let lang='pt';
+const tx=o=>typeof o==='string'?o:o[lang];
+function bal(cx,y,ax,ay,o,fs=15){
+  const lines=tx(o).split('|'),w=Math.max(...lines.map(s=>s.length))*fs*.66+28,h=lines.length*fs*1.22+16;
+  const x=Math.min(Math.max(cx-w/2,6),394-w),up=ay<y,by=up?y:y+h,bx=Math.min(Math.max(ax,x+20),x+w-20);
+  let s=`<path d="M${bx-8},${by} L${ax},${ay} L${bx+8},${by} Z" class="b"/>`;
+  s+=`<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(18,h/2)}" class="b"/>`;
+  s+=`<path d="M${bx-6.5},${up?by+1.5:by-1.5} L${bx+6.5},${up?by+1.5:by-1.5} L${bx},${up?by-3:by+3} Z" class="bs"/>`;
+  s+=`<text x="${(x+w/2).toFixed(1)}" font-size="${fs}" text-anchor="middle">`+lines.map((l,i)=>`<tspan x="${(x+w/2).toFixed(1)}" y="${(y+8+fs*.95+i*fs*1.22).toFixed(1)}">${l}</tspan>`).join('')+'</text>';
+  return s;
+}
+const fx=(x,y,o,size,rot,c)=>`<text class="fx r" data-c="${c}" x="${x}" y="${y}" font-size="${size}" text-anchor="middle" transform="rotate(${rot} ${x} ${y})">${tx(o)}</text>`;
+
+/* ---------- páginas ---------- */
+const P=[
+{ /* 1 */
+  nar:{pt:'O SOL ACORDOU NO MORRO DO TREVO. MEL ABRE A JANELA.',en:'THE SUN WOKE UP ON CLOVER HILL. MEL OPENS THE WINDOW.',es:'EL SOL DESPERTÓ EN LA COLINA DEL TRÉBOL. MEL ABRE LA VENTANA.'},
+  w:{pt:'SOL',en:'SUN',es:'SOL'},sy:{pt:'SOL',en:'SUN',es:'SOL'},
+  ill:'Amanhecer. Sol sorridente no canto direito, uma nuvem, morros. No centro, a casa-árvore de porta redonda; Mel espia pela janela redonda. Flores no chão.',
+  art:()=>sky()+sun(328,62,28)+cloud(80,52,.9)+hills()+treehouse(165,236,1)+MEL(165,167,.45,{head:1})+flowers([[255,252,C.red],[285,258,C.purple],[318,250,C.orange],[352,258,C.pink],[50,254,C.pink],[86,260,C.purple]])+tufts([[230,262],[370,248],[20,262]])+bal(300,116,190,136,{pt:'BOM DIA, SOL!',en:'GOOD MORNING, SUN!',es:'¡BUENOS DÍAS, SOL!'})
+},
+{ /* 2 */
+  nar:{pt:'MEL CHAMA OS AMIGOS: BENTO, LUA E PIPO.',en:'MEL CALLS HER FRIENDS: BENTO, LUA AND PIPO.',es:'MEL LLAMA A SUS AMIGOS: BENTO, LUA Y PIPO.'},
+  w:{pt:'AMIGO',en:'FRIEND',es:'AMIGO'},sy:{pt:'A·MI·GO',en:'FRIEND',es:'A·MI·GO'},
+  ill:'Os quatro ursinhos em fila na frente da casa-árvore: Mel com os braços para cima chamando, Bento acenando, Lua sorrindo e Pipo pulando de alegria.',
+  art:()=>sky()+sun(355,42,18)+cloud(230,40,.7)+hills()+treehouse(55,236,.72)+MEL(150,252,.78,{pose:'up'})+BEN(218,252,.9,{pose:'wave'})+LUA(282,252,.72)+PIP(342,250,.62,{pose:'cheer'})+tufts([[110,262],[250,266],[380,262]])+bal(140,16,150,172,{pt:'VAMOS BRINCAR?',en:'WANT TO PLAY?',es:'¿VAMOS A JUGAR?'})+bal(350,112,342,190,{pt:'OBA!',en:'YAY!',es:'¡BIEN!'})
+},
+{ /* 3 */
+  nar:{pt:'BENTO CHUTA A BOLA. PIPO CORRE, CORRE, CORRE!',en:'BENTO KICKS THE BALL. PIPO RUNS AND RUNS!',es:'BENTO PATEA LA PELOTA. ¡PIPO CORRE Y CORRE!'},
+  w:{pt:'BOLA',en:'BALL',es:'PELOTA'},sy:{pt:'BO·LA',en:'BALL',es:'PE·LO·TA'},
+  ill:'Gramado. Bento com os braços abertos acabou de chutar; a bola listrada voa alto com linhas de movimento. Pipo corre atrás dela. Mel e Lua torcem no morro ao fundo.',
+  art:()=>sky()+cloud(330,50,.8)+hills()+tree(38,206,.55)+tree(372,198,.45)+MEL(178,206,.46,{pose:'cheer'})+LUA(222,204,.44,{pose:'cheer'})+ln('M150,200 Q190,140 228,128','stroke-dasharray="6 7"')+ln('M160,214 Q205,160 236,142','stroke-dasharray="6 7"')+ball(255,118,17)+BEN(110,254,.92,{pose:'out'})+PIP(318,256,.66,{pose:'out',mood:'wow'})+tufts([[190,264],[260,262],[370,266]])+bal(110,16,110,164,{pt:'A BOLA|VAI LONGE!',en:'THE BALL|GOES FAR!',es:'¡LA PELOTA|VUELA LEJOS!'})
+},
+{ /* 4 */
+  nar:{pt:'AGORA É ESCONDE-ESCONDE. LUA CONTA PERTO DA ÁRVORE.',en:'NOW IT IS HIDE-AND-SEEK. LUA COUNTS BY THE TREE.',es:'AHORA JUEGAN A LAS ESCONDIDAS. LUA CUENTA JUNTO AL ÁRBOL.'},
+  w:{pt:'ÁRVORE',en:'TREE',es:'ÁRBOL'},sy:{pt:'ÁR·VO·RE',en:'TREE',es:'ÁR·BOL'},
+  ill:'Árvore grande no centro. Lua de costas, encostada no tronco, contando. Atrás de três moitas aparecem só as orelhas e os olhos de Bento (boné), Mel (laço) e Pipo.',
+  art:()=>sky()+cloud(60,40,.7)+hills()+BEN(58,240,.62,{head:1})+bush(58,258,1.25)+MEL(120,200,.42,{head:1})+bush(120,212,.8,C.dgreen)+PIP(336,240,.6,{head:1})+bush(336,258,1.25)+tree(205,256,1.15)+LUA(205,258,.74,{back:1,pose:'up'})+tufts([[150,266],[260,264]])+bal(318,92,222,192,{pt:'UM, DOIS, TRÊS...|LÁ VOU EU!',en:'ONE, TWO, THREE...|HERE I COME!',es:'UNO, DOS, TRES...|¡AHÍ VOY!'})
+},
+{ /* 5 */
+  nar:{pt:'NA HORA DO LANCHE, OS AMIGOS DIVIDEM AS FRUTAS.',en:'AT SNACK TIME, THE FRIENDS SHARE THE FRUIT.',es:'A LA HORA DE LA MERIENDA, LOS AMIGOS COMPARTEN LA FRUTA.'},
+  w:{pt:'UVA',en:'GRAPE',es:'UVA'},sy:{pt:'U·VA',en:'GRAPE',es:'U·VA'},
+  ill:'Piquenique sobre uma toalha listrada: cesta, cacho de uvas, maçãs e uma jarra de suco. Mel oferece uvas; Lua e Pipo atrás da toalha; Bento sentado à direita.',
+  art:()=>sky()+sun(350,44,20)+hills()+tree(46,226,.85)+LUA(160,224,.6)+PIP(244,224,.55,{mood:'wow'})+blanket(200,252)+basket(200,240)+grapes(160,246)+apple(232,244)+apple(248,248)+jug(275,244)+MEL(80,258,.7,{pose:'out'})+BEN(330,258,.8)+bal(250,32,246,162,{pt:'QUE DELÍCIA!',en:'YUMMY!',es:'¡QUÉ RICO!'})+bal(90,82,82,186,{pt:'UMA UVA|PARA CADA UM!',en:'A GRAPE|FOR EVERYONE!',es:'¡UNA UVA|PARA CADA UNO!'})
+},
+{ /* 6 */
+  nar:{pt:'UMA NUVEM CINZA CHEGOU. PINGO, PINGO, PINGO...',en:'A GRAY CLOUD CAME. DRIP, DRIP, DRIP...',es:'LLEGÓ UNA NUBE GRIS. GOTA, GOTA, GOTA...'},
+  w:{pt:'NUVEM',en:'CLOUD',es:'NUBE'},sy:{pt:'NU·VEM',en:'CLOUD',es:'NU·BE'},
+  ill:'Mesmo piquenique, agora com uma nuvem grande e cinza soltando gotas. Os quatro ursinhos levantam os braços, surpresos. Onomatopeia: PLIC! PLOC!',
+  art:()=>sky(C.rain)+hills()+cloud(215,52,1.7,C.gray)+cloud(70,64,.9,C.dgray)+drops([[150,110],[190,125],[240,108],[280,128],[200,150],[120,140],[310,105],[60,112],[255,160],[170,175]])+tree(46,226,.85)+LUA(160,224,.6,{pose:'up',mood:'wow'})+PIP(244,224,.55,{pose:'up',mood:'wow'})+blanket(200,252)+basket(200,240)+grapes(160,246)+apple(240,246)+MEL(80,258,.7,{pose:'up',mood:'wow'})+BEN(330,258,.8,{pose:'up',mood:'wow'})+fx(340,150,'PLIC! PLOC!',26,-8,C.water)+bal(86,104,82,186,{pt:'OH, NÃO!|CHUVA!',en:'OH, NO!|RAIN!',es:'¡OH, NO!|¡LLUVIA!'})
+},
+{ /* 7 */
+  nar:{pt:'PIPO FICOU TRISTE. MAS BENTO ACHOU UMA FOLHA BEM GRANDE!',en:'PIPO FELT SAD. BUT BENTO FOUND A VERY BIG LEAF!',es:'PIPO SE PUSO TRISTE. ¡PERO BENTO ENCONTRÓ UNA HOJA MUY GRANDE!'},
+  w:{pt:'FOLHA',en:'LEAF',es:'HOJA'},sy:{pt:'FO·LHA',en:'LEAF',es:'HO·JA'},
+  ill:'Chuva. Bento segura no alto uma folha gigante como guarda-chuva. Embaixo dela, secos e sorrindo: Mel, Pipo e Lua. As gotas caem só fora da folha.',
+  art:()=>sky(C.rain)+hills()+cloud(60,40,.9,C.gray)+cloud(340,36,.8,C.gray)+drops([[30,110],[60,150],[40,190],[80,120],[350,120],[375,165],[330,190],[360,90],[200,40],[150,60],[260,58]])+ln('M223,196 L214,150','style="stroke-width:3.5"')+leaf(212,152,1.25)+MEL(120,256,.7)+BEN(210,256,.95,{pose:'hold'})+LUA(288,256,.68)+PIP(162,262,.55)+bal(205,10,206,80,{pt:'AQUI CABE|TODO MUNDO!',en:'THERE IS ROOM|FOR EVERYONE!',es:'¡AQUÍ CABEMOS|TODOS!'})
+},
+{ /* 8 */
+  nar:{pt:'A CHUVA VIROU BRINCADEIRA. PULAR NA POÇA É MUITO BOM!',en:'THE RAIN BECAME A GAME. JUMPING IN PUDDLES IS SO MUCH FUN!',es:'LA LLUVIA SE VOLVIÓ UN JUEGO. ¡SALTAR EN LOS CHARCOS ES GENIAL!'},
+  w:{pt:'POÇA',en:'PUDDLE',es:'CHARCO'},sy:{pt:'PO·ÇA',en:'PUD·DLE',es:'CHAR·CO'},
+  ill:'Garoa fina. Duas poças grandes no chão. Pipo e Bento pulam no ar sobre as poças, espirrando água; Lua e Mel comemoram. Onomatopeia: PLOFT!',
+  art:()=>sky('#dbe9f5')+hills()+cloud(330,42,.8,C.gray)+drops([[40,60],[120,40],[200,70],[260,30],[380,90]],)+puddle(100,262,58,10)+puddle(282,264,66,11)+drops([[50,240,.8],[150,238,.8],[230,244,.8],[340,242,.8]])+PIP(100,226,.6,{pose:'up'})+LUA(186,252,.66,{pose:'cheer'})+BEN(282,232,.85,{pose:'up'})+MEL(360,254,.62,{pose:'cheer'})+fx(312,112,{pt:'PLOFT!',en:'SPLASH!',es:'¡PLAF!'},40,-10,C.sun)+bal(120,56,182,182,{pt:'QUE|DIVERTIDO!',en:'THIS IS|FUN!',es:'¡QUÉ|DIVERTIDO!'})
+},
+{ /* 9 */
+  nar:{pt:'A CHUVA PAROU. UM ARCO-ÍRIS ENFEITOU O CÉU.',en:'THE RAIN STOPPED. A RAINBOW FILLED THE SKY.',es:'LA LLUVIA PARÓ. UN ARCOÍRIS ADORNÓ EL CIELO.'},
+  w:{pt:'CÉU',en:'SKY',es:'CIELO'},sy:{pt:'CÉU',en:'SKY',es:'CIE·LO'},
+  ill:'Céu limpo com um arco-íris de cinco faixas atrás dos morros e o sol de volta. Flores pelo chão. Os quatro ursinhos olham e apontam para o arco-íris.',
+  art:()=>sky()+rainbow(200,250,180,13)+sun(355,52,20)+cloud(60,60,.7)+hills()+flowers([[30,258,C.red],[118,262,C.purple],[190,266,C.orange],[268,262,C.pink],[372,258,C.red]])+MEL(72,256,.66,{pose:'wave'})+LUA(152,256,.66,{pose:'wave'})+BEN(240,256,.84,{pose:'out'})+PIP(318,256,.6,{pose:'cheer'})+bal(160,152,152,192,{pt:'OLHEM O CÉU!',en:'LOOK AT THE SKY!',es:'¡MIREN EL CIELO!'})
+},
+{ /* 10 */
+  nar:{pt:'PIPO OUVIU UM SOM: PIU, PIU! UM PASSARINHO CAIU DO NINHO.',en:'PIPO HEARD A SOUND: TWEET, TWEET! A LITTLE BIRD FELL FROM ITS NEST.',es:'PIPO OYÓ UN SONIDO: ¡PÍO, PÍO! UN PAJARITO SE CAYÓ DEL NIDO.'},
+  w:{pt:'NINHO',en:'NEST',es:'NIDO'},sy:{pt:'NI·NHO',en:'NEST',es:'NI·DO'},
+  ill:'Árvore à direita com um galho e um ninho vazio lá em cima. No chão, um passarinho pequeno. Pipo se aproxima surpreso; Bento olha; Mel e Lua chegam ao fundo.',
+  art:()=>sky()+cloud(80,40,.7)+hills()+MEL(36,212,.42)+LUA(74,212,.42)+tree(310,256,1.2)+branch(296,152,80)+nest(232,142)+bird(168,252,.8)+PIP(108,256,.66,{pose:'out',mood:'wow'})+BEN(262,258,.82,{mood:'wow'})+bal(116,92,110,190,{pt:'UM|PASSARINHO!',en:'A LITTLE|BIRD!',es:'¡UN|PAJARITO!'})+bal(190,190,172,230,{pt:'PIU, PIU!',en:'TWEET!',es:'¡PÍO, PÍO!'},13)
+},
+{ /* 11 */
+  nar:{pt:'JUNTOS, OS AMIGOS LEVAM O PASSARINHO DE VOLTA PARA CASA.',en:'TOGETHER, THE FRIENDS TAKE THE LITTLE BIRD BACK HOME.',es:'JUNTOS, LOS AMIGOS LLEVAN AL PAJARITO DE VUELTA A CASA.'},
+  w:{pt:'JUNTOS',en:'TOGETHER',es:'JUNTOS'},sy:{pt:'JUN·TOS',en:'TO·GETH·ER',es:'JUN·TOS'},
+  ill:'Mesma árvore. Pipo sobe nos ombros de Bento e coloca o passarinho no ninho. A mamãe passarinho, no galho, agradece. Mel e Lua torcem à esquerda.',
+  art:()=>sky()+cloud(80,40,.7)+hills()+tree(310,256,1.2)+branch(296,152,80)+nest(232,142)+bird(234,134,.45)+bird(272,140,.7,C.blue,1)+PIP(222,196,.58,{pose:'up'})+BEN(222,258,.84,{pose:'cheer'})+MEL(78,256,.66,{pose:'cheer'})+LUA(144,256,.62,{pose:'cheer'})+bal(330,52,282,112,{pt:'OBRIGADA!',en:'THANK YOU!',es:'¡GRACIAS!'})
+},
+{ /* 12 */
+  nar:{pt:'O DIA ACABA COM UM ABRAÇO BEM APERTADO. BOA NOITE, AMIGOS!',en:'THE DAY ENDS WITH A BIG, TIGHT HUG. GOOD NIGHT, FRIENDS!',es:'EL DÍA TERMINA CON UN ABRAZO MUY FUERTE. ¡BUENAS NOCHES, AMIGOS!'},
+  w:{pt:'ABRAÇO',en:'HUG',es:'ABRAZO'},sy:{pt:'A·BRA·ÇO',en:'HUG',es:'A·BRA·ZO'},
+  ill:'Noite. Lua no céu e estrelas. A casa-árvore com a janela acesa. Os quatro ursinhos num grande abraço, de olhos fechados e sorrindo.',
+  art:()=>sky(C.night)+moon(335,58)+star(60,40,7)+star(130,70,5)+star(250,34,6)+star(380,120,5)+star(200,90,4)+hills('#3c7d4e','#4f9a5a')+treehouse(62,236,.72,C.sun)+MEL(152,256,.72,{pose:'hug',mood:'closed'})+LUA(250,256,.7,{pose:'hug',mood:'closed'})+BEN(200,256,.9,{pose:'hug',mood:'closed'})+PIP(200,266,.5,{pose:'hug',mood:'closed'})+bal(210,96,200,160,{pt:'QUE DIA|FELIZ!',en:'WHAT A|HAPPY DAY!',es:'¡QUÉ DÍA|TAN FELIZ!'})
+}];
+
+const coverArt=()=>{const L=tx(T.cover).split('|');return `<svg viewBox="0 0 400 400" class="pic" data-p="0" role="img" aria-label="${tx(T.cover).replace('|',' ')}">`+
+  R('rect','x="0" y="0" width="400" height="400"',C.sky)+sun(362,40,20)+cloud(52,40,.6)+
+  R('path','d="M0,280 Q100,240 200,272 Q300,236 400,270 L400,400 L0,400 Z"',C.hill)+R('path','d="M0,330 Q120,305 240,326 Q330,312 400,328 L400,400 L0,400 Z"',C.grass)+
+  treehouse(356,336,.5)+
+  `<text class="fx r" data-c="${C.red}" x="200" y="${L.length>1?96:120}" font-size="52" text-anchor="middle">${L[0]}</text>`+
+  (L[1]?`<text class="fx r" data-c="${C.sun}" x="200" y="152" font-size="58" text-anchor="middle">${L[1]}</text>`:'')+
+  MEL(80,362,.78,{pose:'wave'})+BEN(165,364,.95,{pose:'cheer'})+LUA(245,362,.74,{pose:'wave',flip:1})+PIP(318,368,.62,{pose:'cheer'})+
+  flowers([[30,392,C.pink],[124,394,C.purple],[372,390,C.red]])+
+  `<text x="200" y="192" font-size="15" text-anchor="middle">${tx(T.sub)}</text>`+
+  `<rect x="112" y="204" width="176" height="26" rx="13" class="b"/><text x="200" y="222" font-size="12.5" text-anchor="middle">${tx(T.badge)}</text>`+
+  '</svg>'};
+
+/* ---------- palavra pontilhada ---------- */
+function traceSvg(word){const w=Math.max(word.length*27+16,80);return `<svg viewBox="0 0 ${w} 46" aria-hidden="true"><line x1="4" y1="40" x2="${w-4}" y2="40" stroke="#bbb" stroke-width="1"/><text x="${w/2}" y="38" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="38" fill="none" stroke="#555" stroke-width="1.3" stroke-dasharray="1.6 2.6" stroke-linecap="round">${word}</text></svg>`}
+
+/* ---------- render ---------- */
+const book=document.getElementById('book'),cnt=document.getElementById('cnt');
+let mode='color',pick=C.red,col={},undo=[],cur=0;
+try{const s=JSON.parse(localStorage.getItem('udda-v1')||'{}');col=s.col||{};if(s.lang)lang=s.lang;if(s.mode)mode=s.mode}catch(e){}
+const save=()=>{try{localStorage.setItem('udda-v1',JSON.stringify({col,lang,mode}))}catch(e){}};
+
+function pageHTML(p,i){
+  const n=i+1;
+  return `<div class="pg" id="pg${n}"><div class="in">
+    <svg viewBox="0 0 400 280" class="pic" data-p="${n}" role="img" aria-label="${tx(p.nar)}">${p.art()}</svg>
+    <div class="txt"><p class="nar${tx(p.nar).length>58?' sm':''}">${tx(p.nar)}</p>
+    <div class="wd"><small>${tx(T.trace)}</small><div class="syl">${tx(p.sy)}</div>${traceSvg(tx(p.w))}</div></div>
+  </div><span class="num">${n+1}</span></div><div class="blank"></div>`;
+}
+function render(){
+  document.documentElement.lang=lang==='pt'?'pt-BR':lang;
+  book.innerHTML=`<div class="pg cover" id="pg0"><div class="in">${coverArt()}</div></div><div class="blank"></div>`+
+    P.map(pageHTML).join('')+
+    `<div class="pg end" id="pg13"><div class="in"><h3>${tx(T.endH)}</h3><p>${tx(T.endP)}</p><div class="grid">${P.map(p=>`<div class="wd"><div class="syl">${tx(p.sy)}</div>${traceSvg(tx(p.w))}</div>`).join('')}</div></div><span class="num">14</span></div><div class="blank"></div>`;
+  paint();renderRot();watch();
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+}
+function paint(){
+  book.querySelectorAll('svg.pic').forEach(svg=>{const p=svg.dataset.p;svg.querySelectorAll('.r').forEach((el,i)=>{el.dataset.i=i;const k=p+':'+i;el.setAttribute('fill',col[k]||(mode==='full'?el.dataset.c:'#fff'))})});
+}
+book.addEventListener('click',e=>{
+  const el=e.target.closest('.r');if(!el)return;
+  const k=el.closest('svg').dataset.p+':'+el.dataset.i;
+  undo.push([k,col[k]]);if(undo.length>200)undo.shift();
+  if(pick==='erase'){delete col[k];el.setAttribute('fill',mode==='full'?el.dataset.c:'#fff')}
+  else{col[k]=pick;el.setAttribute('fill',pick)}
+  save();
+});
+
+/* paleta */
+const PAL=[C.red,C.orange,C.sun,C.mel,C.grass,C.dgreen,C.lua,C.blue,C.purple,C.pipo,C.bento,C.gray,'#3a3a3a'];
+const pal=document.getElementById('pal');
+pal.innerHTML=PAL.map((c,i)=>`<button id="c${i}" data-c="${c}" style="background:${c}" aria-label="Cor ${i+1}" aria-pressed="${c===pick}"></button>`).join('')+
+  `<button id="cer" class="er" data-c="erase" aria-pressed="false">Borracha</button><button id="undo" class="tool">Desfazer</button><button id="clr" class="tool">Limpar página</button>`;
+pal.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='undo'){const u=undo.pop();if(u){if(u[1])col[u[0]]=u[1];else delete col[u[0]];paint();save()}return}
+  if(b.id==='clr'){Object.keys(col).forEach(k=>{if(k.split(':')[0]==String(cur))delete col[k]});paint();save();return}
+  pick=b.dataset.c;pal.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+});
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;save();render();go(cur,'auto')}));
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;save();paint();document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+
+/* navegação */
+const pages=()=>[...book.querySelectorAll('.pg')];
+function go(i,beh='smooth'){const ps=pages();i=Math.max(0,Math.min(ps.length-1,i));const el=ps[i];book.scrollTo({left:el.offsetLeft-(book.clientWidth-el.clientWidth)/2,behavior:beh})}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let io=null;
+function watch(){if(io)io.disconnect();io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){cur=pages().indexOf(en.target);cnt.textContent=`${cur+1} / ${pages().length}`}})},{root:book,threshold:.6});pages().forEach(p=>io.observe(p))}
+
+/* elenco e roteiro */
+document.getElementById('cast').innerHTML=[
+  ['Mel',MEL,'Ursinha cor de mel com laço vermelho. Adora cantar e é a primeira a acordar.'],
+  ['Bento',BEN,'O maior da turma, marrom e de boné laranja. Forte, calmo e cheio de ideias para ajudar.'],
+  ['Lua',LUA,'Ursinha azul-clara de óculos redondos. Curiosa, vive olhando o céu e contando tudo.'],
+  ['Pipo',PIP,'O menorzinho, rosa, de cachecol listrado. Corre muito e tem um coração enorme.']
+].map(([n,f,d])=>`<article><svg viewBox="-50 -110 100 100" class="pic" style="border:0">${f(0,-6,.95,{head:1})}</svg><h3>${n}</h3><p>${d}</p></article>`).join('');
+document.querySelectorAll('#cast svg .r').forEach(el=>el.setAttribute('fill',el.dataset.c));
+function renderRot(){document.getElementById('rot').innerHTML=`<div><b>1</b><span><em>${tx(T.cap)}</em><br><i>Título em letras de balão, os quatro ursinhos acenando, casa-árvore, arco-íris e sol.</i></span><span>${tx(T.cover).replace('|',' ')} — ${tx(T.sub)}</span></div>`+
+  P.map((p,i)=>`<div><b>${i+2}</b><span><em>${tx(p.w)} (${tx(p.sy)})</em><br><i>${p.ill}</i></span><span>${tx(p.nar)}</span></div>`).join('')+
+  `<div><b>14</b><span><em>${tx(T.endH)}</em><br><i>As 12 palavras do livro, separadas em sílabas, com letras pontilhadas para cobrir.</i></span><span>${tx(T.endP)}</span></div>`}
+
+/* boot */
+window.__book={setLang:l=>{lang=l;render()},setMode:m=>{mode=m;paint()},reset:()=>{col={};paint()}};
+const start=d=>{if(d&&d.col){col=d.col;lang=d.lang||lang;mode=d.mode||mode}render()};
+window.claude?.hot?.snapshot?.(()=>({col,lang,mode}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
