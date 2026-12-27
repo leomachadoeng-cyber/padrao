@@ -126,7 +126,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       </dl>
       <dl>
         <dt>Estilo</dt><dd>Traço preto grosso e arredondado, personagens fofinhos e cenas aconchegantes cheias de objetos para pintar.</dd>
-        <dt>Criatividade</dt><dd>9 atividades: autorretrato, convite, nome do festival, biscoitos, fantasia, pipa, mural, festival da criança e certificado de artista.</dd>
+        <dt>Criatividade</dt><dd>8 atividades: "E você?", convite, nome do festival, biscoitos, fantasia, pipa, mural e o festival da criança, mais o certificado de artista no fim.</dd><dt>Texto</dt><dd>A história completa fica numa página no início; as páginas de desenho têm só um título curto embaixo, como nos livros de colorir mais vendidos.</dd>
       </dl>
       <dl>
         <dt>Idiomas</dt><dd>Português, inglês e espanhol. Para outro idioma, basta traduzir as legendas.</dd>
@@ -141,7 +141,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* ================= cores e primitivas ================= */
 const C={mel:'#f6c444',bento:'#b07a4f',lua:'#8ec5f2',pipo:'#f4a3c0',red:'#e5484d',orange:'#f28c28',teal:'#2bb3b1',green:'#5fbf5a',dgreen:'#3f9a4a',trunk:'#9a6a43',sky:'#bfe6ff',sun:'#ffd23f',grass:'#8fd16a',hill:'#6fc06a',purple:'#8e5cc8',blue:'#4a90e2',water:'#7cc4f0',night:'#2b3a78',moon:'#fff3b0',pink:'#ff9fb5',white:'#ffffff',gray:'#b8c2cc',cream:'#fff1c9',wood:'#d9a066',dwood:'#a8703f',tan:'#e8b878',terra:'#d9774a',lilac:'#c9a7f0',mint:'#a8e6c8',peach:'#ffc9a8',dusk:'#ffb27a'};
 const lt=(h,p=.55)=>{const n=parseInt(h.slice(1),16),f=c=>Math.round(c+(255-c)*p);return '#'+[n>>16,(n>>8)&255,n&255].map(f).map(v=>v.toString(16).padStart(2,'0')).join('')};
-const SW=2.1;
+const SW=2.5;
 const R=(t,a,c)=>`<${t} ${a} class="r" data-c="${c}"/>`;
 const ln=(d,ex='')=>`<path d="${d}" class="l" ${ex}/>`;
 const K=(t,a)=>`<${t} ${a} class="k"/>`;
@@ -326,6 +326,9 @@ const T={
   you:{pt:'E VOCÊ?',en:'AND YOU?',es:'¿Y TÚ?'},
   age:{pt:'4 A 8|ANOS',en:'AGES|4–8',es:'4 A 8|AÑOS'},
 };
+const STORY={pt:['Certa manhã, Mel abriu a janela e levou um susto: o Morro do Trevo estava todo branquinho. As cores tinham saído de férias!','Lua teve uma ideia: fazer um festival tão alegre que as cores iam querer voltar. A turma fez convites, pintou uma faixa, assou biscoitos e um bolo enorme, colheu flores e ensaiou uma música.','De repente, um vento forte levou as bandeirinhas. Pipo não desanimou e transformou tudo em pipas! Depois, com caixas de papelão, eles montaram um palco.','Os amigos do bosque chegaram, a turma cantou bem alto... e as cores voltaram, dançando pelo céu!','Agora é a sua vez: pinte cada página e ajude a deixar o Morro do Trevo bem colorido.'],
+ en:['One morning, Mel opened the window and got a surprise: Clover Hill was all white. The colors had gone on vacation!','Lua had an idea: throw a festival so happy that the colors would want to come back. The friends made invitations, painted a banner, baked cookies and a giant cake, picked flowers and practiced a song.','Suddenly, a strong wind blew the flags away. Pipo didn\'t give up and turned them into kites! Then, with cardboard boxes, they built a stage.','The forest friends arrived, the gang sang out loud... and the colors came back, dancing across the sky!','Now it\'s your turn: color every page and help make Clover Hill bright and colorful again.'],
+ es:['Una mañana, Mel abrió la ventana y se llevó una sorpresa: la Colina del Trébol estaba toda blanca. ¡Los colores se habían ido de vacaciones!','Lua tuvo una idea: hacer un festival tan alegre que los colores quisieran volver. Los amigos hicieron invitaciones, pintaron un cartel, hornearon galletas y un pastel enorme, recogieron flores y ensayaron una canción.','De pronto, un viento fuerte se llevó las banderitas. ¡Pipo no se rindió y las convirtió en cometas! Después, con cajas de cartón, armaron un escenario.','Llegaron los amigos del bosque, la pandilla cantó bien fuerte... ¡y los colores volvieron, bailando por el cielo!','Ahora te toca a ti: colorea cada página y ayuda a llenar de color la Colina del Trébol.']};
 const names=['MEL','BENTO','LUA','PIPO'];
 const traits={pt:['ADORA CANTAR','FORTE E GENTIL','CURIOSA','PEQUENO E VELOZ'],en:['LOVES TO SING','STRONG AND KIND','CURIOUS','SMALL AND FAST'],es:['LE ENCANTA CANTAR','FUERTE Y AMABLE','CURIOSA','PEQUEÑO Y VELOZ']};
 
@@ -338,14 +341,12 @@ const PG=[
     palette(200,300,2.6)+brush(92,300,-30,C.red,1.4)+brush(312,296,28,C.blue,1.4)+
     MEL(70,430,1.05,{pose:'wave'})+BEN(150,446,1.1,{pose:'cheer'})+LUA(252,446,1.0,{pose:'cheer'})+PIP(334,432,.9,{pose:'wave',flip:1})+
     paintPot(30,452,C.purple)+paintPot(372,452,C.green)+flowers([[110,458,C.pink,.8],[295,458,C.orange,.8]])}},
-{ /* 2 pertence */ ill:'Atividade: "Este livro pertence a" com linha para o nome e uma moldura grande para a criança se desenhar. Mel e Pipo espiam pelas laterais.',
-  cap:T.owner, art:()=>ln('M60,26 L340,26','stroke-dasharray="2 6" style="stroke-width:2.4"')+act(50,64,300,300,T.me,26)+
-    MEL(36,262,1.0,{head:1})+PIP(368,330,.9,{head:1,flip:1})+star(70,410,12)+star(330,412,10,C.pink)+heart(200,412,1.4,C.red)+flowers([[120,452,C.purple],[160,456,C.pink],[240,456,C.orange],[280,452,C.blue]])+tufts([[90,456],[310,456]])},
-{ /* 3 turma */ cap:T.meet, ill:'Apresentação: retratos de Mel, Bento, Lua e Pipo em molduras com nome e característica, e uma moldura tracejada "E você?" para a criança.',
+{ /* 2 história */ story:1, t:LB('A HISTÓRIA','THE STORY','LA HISTORIA'), ill:'Página de texto: a história completa, para um adulto ler em voz alta, com os ursinhos espiando embaixo.', art:()=>''},
+{ /* 3 turma */ t:LB('CONHEÇA A TURMA!','MEET THE GANG!','¡CONOCE A LA PANDILLA!'), cap:T.meet, ill:'Apresentação: retratos de Mel, Bento, Lua e Pipo em molduras com nome e característica, e uma moldura tracejada "E você?" para a criança.',
   art:()=>[[100,72],[300,72],[100,226],[300,226]].map(([x,y],i)=>circ(x,y,54,[C.lilac,C.mint,C.peach,C.sky][i])+circ(x,y,54,'none').replace('class="r"','class="l"')+
       [MEL,BEN,LUA,PIP][i](x,y+54,.95,{head:1})+`<text x="${x}" y="${y+80}" font-size="18" text-anchor="middle" class="h">${names[i]}</text><text x="${x}" y="${y+96}" font-size="11.5" text-anchor="middle">${traits[lang][i]}</text>`).join('')+
     act(130,346,140,100,T.you,18)+heart(60,410,1.2,C.pink)+heart(340,410,1.2,C.red)+star(40,180,9)+star(360,180,9,C.blue)},
-{ /* 4 quarto */ cap:LB('BOM DIA! MEL ACORDOU CHEIA DE VONTADE DE BRINCAR.','GOOD MORNING! MEL WOKE UP READY TO PLAY.','¡BUENOS DÍAS! MEL DESPERTÓ CON GANAS DE JUGAR.'),
+{ /* 4 quarto */ t:LB('BOM DIA, MEL!','GOOD MORNING, MEL!','¡BUENOS DÍAS, MEL!'), cap:LB('BOM DIA! MEL ACORDOU CHEIA DE VONTADE DE BRINCAR.','GOOD MORNING! MEL WOKE UP READY TO PLAY.','¡BUENOS DÍAS! MEL DESPERTÓ CON GANAS DE JUGAR.'),
   ill:'Quarto da Mel: cama com cobertor de bolinhas, travesseiro, prateleira com livros, pote e plantinha, quadro, abajur, tapete redondo, chinelos e blocos de letras. Mel se espreguiça na frente da janela.',
   art:()=>room('#ffe6ef',C.wood,330)+win(232,62,120,112,sun(320,98,16))+frame(52,60,74,60,heart(89,92,1.3,C.red))+shelf(36,176,140)+books2(46,176)+jar(124,176,1,C.red)+pot(158,176,.7)+
     rect(18,236,24,114,C.dwood,10)+rect(26,300,160,30,C.white,8)+rect(30,276,52,26,C.lua,12)+P_('M84,294 L186,294 L190,336 L84,336 Z',C.lilac)+[[100,306],[124,318],[148,304],[170,320],[110,326],[160,330]].map(([a,b])=>circ(a,b,4,C.white)).join('')+rect(30,330,10,22,C.dwood,2)+rect(172,330,10,22,C.dwood,2)+
@@ -353,28 +354,28 @@ const PG=[
     rug(250,408,124,30,C.pink)+ell(110,416,11,6,C.pink)+ell(134,420,11,6,C.pink)+
     [['A',30,452,C.red],['B',62,452,C.blue],['C',46,424,C.sun]].map(([l,a,b,c])=>rect(a-14,b-28,28,28,c,4)+`<text x="${a}" y="${b-8}" font-size="18" text-anchor="middle" class="h">${l}</text>`).join('')+
     MEL(296,418,1.3,{pose:'up',mood:'closed'})+mug(370,440,C.orange)},
-{ /* 5 sem cor */ cap:LB('MAS... O MORRO DO TREVO ESTAVA TODO BRANQUINHO! AS CORES SAÍRAM DE FÉRIAS.','BUT... CLOVER HILL WAS ALL WHITE! THE COLORS HAD GONE ON VACATION.','PERO... ¡LA COLINA DEL TRÉBOL ESTABA TODA BLANCA! LOS COLORES SE FUERON DE VACACIONES.'),
+{ /* 5 sem cor */ t:LB('CADÊ AS CORES?','WHERE ARE THE COLORS?','¿DÓNDE ESTÁN LOS COLORES?'), cap:LB('MAS... O MORRO DO TREVO ESTAVA TODO BRANQUINHO! AS CORES SAÍRAM DE FÉRIAS.','BUT... CLOVER HILL WAS ALL WHITE! THE COLORS HAD GONE ON VACATION.','PERO... ¡LA COLINA DEL TRÉBOL ESTABA TODA BLANCA! LOS COLORES SE FUERON DE VACACIONES.'),
   ill:'O morro inteiro sem cor: céu, morros, árvores, flores, casa-árvore e cerca brancos (no modo colorido continuam brancos). Os quatro ursinhos, coloridos, olham espantados com pontos de interrogação.',
   art:()=>(sky()+cloud(80,60,.9)+cloud(300,44,.7)+hills()+tree(330,300,.9)+tree(375,288,.6)+treehouse(78,330,.78)+fence(150,352,250)+bush(360,372,.9)+flowers([[160,380,C.red],[190,390,C.purple],[30,386,C.pink],[370,396,C.orange]])+tufts([[230,390],[120,392]])).replace(/data-c="[^"]*"/g,'data-c="#ffffff"')+
     MEL(110,450,1.05,{pose:'out',mood:'wow'})+BEN(196,452,1.15,{mood:'wow'})+LUA(278,450,1.0,{pose:'cheer',mood:'wow'})+PIP(352,452,.85,{mood:'wow'})+fx(110,300,'?',38,-10,C.red)+fx(196,286,'?',44,6,C.blue)+fx(282,300,'?',38,-6,C.green)+fx(354,322,'?',32,10,C.purple)},
-{ /* 6 ideia */ cap:LB('LUA TEVE UMA IDEIA: VAMOS FAZER UM FESTIVAL PARA CHAMAR AS CORES DE VOLTA!','LUA HAD AN IDEA: LET\'S THROW A FESTIVAL TO CALL THE COLORS BACK!','LUA TUVO UNA IDEA: ¡HAGAMOS UN FESTIVAL PARA LLAMAR A LOS COLORES!'),
+{ /* 6 ideia */ t:LB('UMA GRANDE IDEIA','A BIG IDEA','UNA GRAN IDEA'), cap:LB('LUA TEVE UMA IDEIA: VAMOS FAZER UM FESTIVAL PARA CHAMAR AS CORES DE VOLTA!','LUA HAD AN IDEA: LET\'S THROW A FESTIVAL TO CALL THE COLORS BACK!','LUA TUVO UNA IDEA: ¡HAGAMOS UN FESTIVAL PARA LLAMAR A LOS COLORES!'),
   ill:'Sala: os quatro em volta da mesa com toalha de corações. Lua, com uma lâmpada de ideia acima da cabeça, mostra um desenho do festival; lápis de cor e canecas na mesa. Janela, quadro e planta ao fundo.',
   art:()=>room('#e9f4ff',C.wood,300)+win(34,54,104,90)+frame(292,52,76,62,`<g>${[C.red,C.sun,C.blue].map((c,i)=>P_(`M${306+i*6},104 A${24-i*6},${24-i*6} 0 0 1 ${354-i*6},104`,'none').replace('class="r"','class="l"')).join('')}</g>`)+pot(360,300,1)+
     MEL(92,330,1.0,{pose:'cheer'})+LUA(170,322,1.08,{pose:'up'})+PIP(248,330,.82,{pose:'cheer'})+BEN(318,332,1.08,{pose:'wave',flip:1})+
     G(170,190,1,ln('M0,-44 L0,-56 M-24,-34 L-32,-42 M24,-34 L32,-42 M-30,-12 L-40,-12 M30,-12 L40,-12')+P_('M-16,-6 Q-24,-34 0,-36 Q24,-34 16,-6 L8,4 L-8,4 Z',C.sun)+rect(-8,4,16,10,C.gray,2))+
     table(40,330,320)+card(200,372,96,62,-4,sun(176,362,9)+flower(212,392,C.red,.6)+flower(228,392,C.purple,.6))+crayon(110,380,-60,C.red)+crayon(128,388,-80,C.blue)+crayon(270,380,70,C.green)+mug(310,372,C.sun)+mug(80,372,C.purple)},
-{ /* 7 convites */ cap:LB('PRIMEIRO, OS CONVITES. TESOURA, COLA E MUITO CAPRICHO!','FIRST, THE INVITATIONS. SCISSORS, GLUE AND LOTS OF CARE!','PRIMERO, LAS INVITACIONES. ¡TIJERAS, PEGAMENTO Y MUCHO CARIÑO!'),
+{ /* 7 convites */ t:LB('HORA DOS CONVITES','INVITATION TIME','HORA DE LAS INVITACIONES'), cap:LB('PRIMEIRO, OS CONVITES. TESOURA, COLA E MUITO CAPRICHO!','FIRST, THE INVITATIONS. SCISSORS, GLUE AND LOTS OF CARE!','PRIMERO, LAS INVITACIONES. ¡TIJERAS, PEGAMENTO Y MUCHO CARIÑO!'),
   ill:'Atividade: na parede, um convite grande em branco para a criança desenhar. Mel e Pipo atrás da mesa cheia de cartões, envelopes, tesoura, cola, lápis, corações e estrelas recortados.',
   art:()=>rect(0,0,400,250,'#fff3d6')+bunting(0,14,400,14,10,8)+act(96,52,208,176,LB('DESENHE O SEU CONVITE','DRAW YOUR INVITATION','DIBUJA TU INVITACIÓN'),10)+
     MEL(48,262,1.0,{pose:'wave'})+PIP(354,262,.86,{pose:'cheer',flip:1})+rect(0,240,400,220,C.wood)+ln('M0,240 L400,240 M0,300 L400,300 M0,370 L400,370','style="opacity:.5"')+
     envelope(70,300,70,46,-8)+envelope(330,296,64,42,10)+card(190,316,80,56,6,heart(190,316,1.2,C.pink))+scissors(270,330,1,30)+glue(118,370,1.1)+crayon(220,384,80,C.purple)+crayon(244,396,60,C.sun)+crayon(260,380,95,C.blue)+
     heart(60,400,1,C.red)+heart(320,410,.9,C.pink)+star(150,420,10)+star(350,370,9,C.blue)+star(40,350,8,C.green)+heart(200,430,.8,C.purple)+star(290,440,8,C.orange)},
-{ /* 8 faixa */ cap:LB('BENTO PINTA A FAIXA DO FESTIVAL. QUE NOME VOCÊ DARIA À FESTA?','BENTO PAINTS THE FESTIVAL BANNER. WHAT WOULD YOU NAME THE PARTY?','BENTO PINTA EL CARTEL DEL FESTIVAL. ¿QUÉ NOMBRE LE DARÍAS A LA FIESTA?'),
+{ /* 8 faixa */ t:LB('A FAIXA DO FESTIVAL','THE FESTIVAL BANNER','EL CARTEL DEL FESTIVAL'), cap:LB('BENTO PINTA A FAIXA DO FESTIVAL. QUE NOME VOCÊ DARIA À FESTA?','BENTO PAINTS THE FESTIVAL BANNER. WHAT WOULD YOU NAME THE PARTY?','BENTO PINTA EL CARTEL DEL FESTIVAL. ¿QUÉ NOMBRE LE DARÍAS A LA FIESTA?'),
   ill:'Atividade: uma faixa comprida pendurada na parede, em branco, para a criança escrever o nome do festival. Bento pinta com um pincel; potes de tinta, paleta e um cavalete com flor.',
   art:()=>room('#eef9e8',C.wood,330)+ln('M30,30 L30,52 M370,30 L370,52')+P_('M14,52 L386,52 L370,92 L386,132 L14,132 L30,92 Z',C.white)+act(46,66,308,54,LB('ESCREVA O NOME AQUI','WRITE THE NAME HERE','ESCRIBE EL NOMBRE AQUÍ'),10)+
     ell(160,430,130,22,C.cream)+BEN(130,424,1.35,{pose:'hold'})+(()=>{const [px,py]=paw(130,424,1.35,'hold',1);return brush(px+4,py+10,20,C.red,1.4)})()+
     paintPot(214,446,C.red)+paintPot(250,452,C.sun)+paintPot(232,420,C.blue)+palette(70,440,.8)+easel(330,452,1.1,flower(330,-90,C.pink,1.6).replace(/translate\(330,-90\)/,'translate(0,-90)'))+frame(36,160,74,60,star(73,190,16,C.sun))+frame(124,176,56,70,heart(152,212,1.4,C.red))+shelf(222,214,150)+jar(244,214,1,C.red)+jar(272,214,1.1,C.blue)+[0,1,2].map(i=>brush(300+i*8,212,(i-1)*14,[C.green,C.sun,C.pink][i])).join('')+rect(292,190,28,24,C.white,3)+pot(350,214,.75)+star(200,170,10)+star(380,160,8,C.pink)+PIP(336,330,.7,{pose:'wave',flip:1})},
-{ /* 9 biscoitos */ cap:LB('NA COZINHA, MEL E PIPO FAZEM BISCOITOS. DECORE OS BISCOITOS DO SEU JEITO!','IN THE KITCHEN, MEL AND PIPO BAKE COOKIES. DECORATE THE COOKIES YOUR WAY!','EN LA COCINA, MEL Y PIPO HACEN GALLETAS. ¡DECORA LAS GALLETAS A TU MANERA!'),
+{ /* 9 biscoitos */ t:LB('BISCOITOS FRESQUINHOS','FRESH COOKIES','GALLETAS RECIÉN HECHAS'), cap:LB('NA COZINHA, MEL E PIPO FAZEM BISCOITOS. DECORE OS BISCOITOS DO SEU JEITO!','IN THE KITCHEN, MEL AND PIPO BAKE COOKIES. DECORATE THE COOKIES YOUR WAY!','EN LA COCINA, MEL Y PIPO HACEN GALLETAS. ¡DECORA LAS GALLETAS A TU MANERA!'),
   ill:'Atividade: cozinha com forno, prateleira de potes, utensílios pendurados e janela. Mel abre a massa com o rolo; Pipo mexe a tigela. Na bandeja, seis biscoitos lisos (estrela, coração, círculo, ursinho, flor e lua) para a criança decorar.',
   art:()=>room('#fff0e0','#f3d9b0',300)+[0,1,2,3,4,5,6,7].map(i=>rect(i*50,300,25,34,'#e8c99a')).join('')+shelf(160,70,200)+jar(186,70,1,C.red)+jar(222,70,1.1,C.blue)+jar(262,70,.9,C.green)+jar(300,70,1,C.purple)+jar(336,70,.8,C.orange)+
     ln('M190,110 L340,110')+ln('M210,110 l0,14 M250,110 l0,14 M290,110 l0,14')+ell(210,140,8,12,C.gray)+ln('M210,128 l0,-4')+P_('M244,124 L256,124 L256,150 Q250,160 244,150 Z',C.wood)+G(290,140,1,ln('M0,-16 L0,-6')+ell(0,6,7,13,'none').replace('class="r"','class="l"')+ln('M-3,-6 q-4,12 3,24 M3,-6 q4,12 -3,24'))+
@@ -384,20 +385,20 @@ const PG=[
     G(196,360,1,star(0,0,22,C.tan))+G(270,360,1,heart(0,0,2.6,C.tan))+circ(344,360,20,C.tan)+
     G(196,414,1,circ(0,0,15,C.tan)+circ(-13,-13,7,C.tan)+circ(13,-13,7,C.tan))+G(270,412,1,[0,1,2,3,4].map(i=>{const a=i*72*RAD-Math.PI/2;return circ(+(Math.cos(a)*10).toFixed(1),+(Math.sin(a)*10).toFixed(1),9,C.tan)}).join('')+circ(0,0,8,C.tan))+P_('M346,394 A20,20 0 1,0 356,432 A15,15 0 1,1 346,394 Z',C.tan)+
     `<text x="269" y="456" font-size="11" text-anchor="middle">${tx(LB('DECORE!','DECORATE!','¡DECORA!'))}</text>`},
-{ /* 10 bolo */ cap:LB('E UM BOLO DE TRÊS ANDARES! QUANTAS VELINHAS VOCÊ CONTA?','AND A THREE-LAYER CAKE! HOW MANY CANDLES CAN YOU COUNT?','¡Y UN PASTEL DE TRES PISOS! ¿CUÁNTAS VELITAS CUENTAS?'),
+{ /* 10 bolo */ t:LB('UM BOLO ENORME','A GIANT CAKE','UN PASTEL ENORME'), cap:LB('E UM BOLO DE TRÊS ANDARES! QUANTAS VELINHAS VOCÊ CONTA?','AND A THREE-LAYER CAKE! HOW MANY CANDLES CAN YOU COUNT?','¡Y UN PASTEL DE TRES PISOS! ¿CUÁNTAS VELITAS CUENTAS?'),
   ill:'Bolo de três andares com cinco velinhas no centro da mesa, cupcakes dos lados, bandeirinhas no alto. Bento coloca a cobertura com o saco de confeitar; Mel bate palmas; Lua e Pipo espiam embaixo.',
   art:()=>rect(0,0,400,460,'#fde8ff')+bunting(0,20,400,20,9,14)+[[40,110],[360,120],[80,200],[330,220]].map(([a,b],i)=>star(a,b,7,[C.sun,C.blue,C.pink,C.green][i])).join('')+
     BEN(70,330,1.2,{pose:'carry',armsFront:1,flip:1})+G(96,290,1,P_('M-10,-14 L14,-6 L4,12 Z',C.white)+rect(10,-12,8,6,C.gray,1),-30)+MEL(334,332,1.12,{pose:'cheer'})+
     table(20,330,360,C.lua)+cake(200,326,1.25)+cupcake(56,328,1.1,C.pink)+cupcake(346,328,1.1,C.mint)+
     LUA(120,470,.95,{pose:'reach'})+PIP(290,470,.85,{pose:'reach'})},
-{ /* 11 jardim */ cap:LB('LUA E PIPO COLHEM FLORES PARA ENFEITAR A FESTA.','LUA AND PIPO PICK FLOWERS TO DECORATE THE PARTY.','LUA Y PIPO RECOGEN FLORES PARA DECORAR LA FIESTA.'),
+{ /* 11 jardim */ t:LB('FLORES DO JARDIM','GARDEN FLOWERS','FLORES DEL JARDÍN'), cap:LB('LUA E PIPO COLHEM FLORES PARA ENFEITAR A FESTA.','LUA AND PIPO PICK FLOWERS TO DECORATE THE PARTY.','LUA Y PIPO RECOGEN FLORES PARA DECORAR LA FIESTA.'),
   ill:'Jardim: cerca branca, girassóis altos, canteiro de cenouras, casinha de passarinho, borboletas, caracol e cogumelo. Pipo rega as flores com o regador; Lua segura um buquê.',
   art:()=>sky()+sun(340,58,24)+cloud(70,54,.8)+cloud(220,34,.55)+hills()+sunflower(40,330,1.1)+sunflower(90,336,.9)+sunflower(362,330,1.15)+fence(0,346,400)+birdhouse(310,330)+bird(310,210,.6,C.blue)+
     butterfly(150,150,1,C.pink,-10)+butterfly(260,120,.9,C.purple,12)+butterfly(200,230,.8,C.orange,-6)+
     carrots(20,420,4)+mushroom(374,438,1.1)+snail(160,446,.9)+flowers([[230,440,C.red],[250,452,C.purple],[372,404,C.pink],[140,400,C.blue]])+
     PIP(110,418,1.0,{pose:'out'})+(()=>{const [px,py]=paw(110,418,1,'out',1);return wateringCan(px+18,py+14,1)+ln(`M${px+60},${py-10} l8,14 M${px+66},${py-14} l12,10 M${px+56},${py-4} l6,16`,'stroke-dasharray="2 5"')})()+
     LUA(278,428,1.1,{pose:'carry',armsFront:1})+flower(272,414,C.red,.8)+flower(284,410,C.sun,.8)+flower(278,418,C.purple,.8)},
-{ /* 12 música */ cap:LB('HORA DE ENSAIAR A MÚSICA: TUM, TUM, PLIM, PLIM!','TIME TO PRACTICE THE SONG: BOOM, BOOM, PLINK, PLINK!','HORA DE ENSAYAR LA CANCIÓN: ¡PUM, PUM, PLIN, PLIN!'),
+{ /* 12 música */ t:LB('TUM, TUM, PLIM!','BOOM, BOOM, PLINK!','¡PUM, PUM, PLIN!'), cap:LB('HORA DE ENSAIAR A MÚSICA: TUM, TUM, PLIM, PLIM!','TIME TO PRACTICE THE SONG: BOOM, BOOM, PLINK, PLINK!','HORA DE ENSAYAR LA CANCIÓN: ¡PUM, PUM, PLIN, PLIN!'),
   ill:'Sala de música: Bento no tambor, Lua no violão, Mel no xilofone e Pipo com maracas em cima de uma caixa. Notas musicais flutuam; tapete listrado e cortinas.',
   art:()=>room('#e8f0ff',C.wood,320)+win(150,40,100,80)+[[40,80,C.red],[350,70,C.blue],[90,170,C.green],[310,170,C.orange],[200,180,C.pink],[370,250,C.purple]].map(([a,b,c])=>note(a,b,1.2,c)).join('')+
     rect(20,380,360,70,C.peach,10)+ln('M20,400 L380,400 M20,430 L380,430')+
@@ -405,13 +406,13 @@ const PG=[
     BEN(80,404,1.2,{pose:'cheer'})+drum(80,452,1.2)+sticks(80,372,.9)+
     LUA(320,404,1.15,{pose:'carry',armsFront:1})+guitar(322,410,1,-30)+
     MEL(200,416,1.0,{pose:'carry',armsFront:1})+xylo(200,440,1)},
-{ /* 13 fantasias */ cap:LB('NO BAÚ TEM CHAPÉUS, CAPAS E COROAS. CRIE UMA FANTASIA PARA O PIPO!','THE TRUNK IS FULL OF HATS, CAPES AND CROWNS. DESIGN A COSTUME FOR PIPO!','EN EL BAÚL HAY SOMBREROS, CAPAS Y CORONAS. ¡CREA UN DISFRAZ PARA PIPO!'),
+{ /* 13 fantasias */ t:LB('BAÚ DE FANTASIAS','DRESS-UP TRUNK','BAÚL DE DISFRACES'), cap:LB('NO BAÚ TEM CHAPÉUS, CAPAS E COROAS. CRIE UMA FANTASIA PARA O PIPO!','THE TRUNK IS FULL OF HATS, CAPES AND CROWNS. DESIGN A COSTUME FOR PIPO!','EN EL BAÚL HAY SOMBREROS, CAPAS Y CORONAS. ¡CREA UN DISFRAZ PARA PIPO!'),
   ill:'Atividade: Pipo grande no centro, sem acessórios, para a criança desenhar a fantasia. Ao redor: baú aberto com capas, chapéus e coroa, espelho, varinha de estrela; Mel experimenta uma coroa.',
   art:()=>room('#fff6e0',C.wood,330)+act(110,20,180,404,LB('DESENHE A FANTASIA','DRAW THE COSTUME','DIBUJA EL DISFRAZ'),22)+
     bear(200,410,2.05,{c:C.pipo,pose:'out'})+
     chest(64,440,.9)+cape(40,380,.8,C.red)+topHat(80,372,.7,-12)+partyHat(36,346,.8,C.green,-20)+crownItem(70,320,.9)+wand(30,270,1,-20)+
     mirror(350,440,1)+MEL(342,330,.7,{hat:'crown',pose:'wave',flip:1})+star(360,60,10)+star(40,80,9,C.pink)+heart(370,180,1,C.red)},
-{ /* 14 vento */ cap:LB('DE REPENTE... VUUUSH! UM VENTO FORTE LEVOU AS BANDEIRINHAS!','SUDDENLY... WHOOSH! A STRONG WIND BLEW THE FLAGS AWAY!','DE PRONTO... ¡FIUUU! ¡UN VIENTO FUERTE SE LLEVÓ LAS BANDERITAS!'),
+{ /* 14 vento */ t:LB('VUUUSH!','WHOOSH!','¡FIUUU!'), cap:LB('DE REPENTE... VUUUSH! UM VENTO FORTE LEVOU AS BANDEIRINHAS!','SUDDENLY... WHOOSH! A STRONG WIND BLEW THE FLAGS AWAY!','DE PRONTO... ¡FIUUU! ¡UN VIENTO FUERTE SE LLEVÓ LAS BANDERITAS!'),
   ill:'Ventania: bandeirinhas, folhas e o boné do Bento voando pelo céu com linhas de vento em espiral. Os quatro correm atrás com os braços para cima. Onomatopeia VUUUSH.',
   art:()=>sky()+cloud(330,60,.9)+hills()+tree(40,330,.9)+ln('M20,150 Q120,110 200,150 Q250,176 230,196 Q210,210 200,190 M60,250 Q160,220 260,250 Q320,268 300,290 Q284,300 276,284 M150,80 Q240,50 330,100','style="stroke-width:2.4"')+
     [[120,120,20,C.red],[170,90,-30,C.sun],[240,130,40,C.blue],[300,170,-10,C.green],[200,210,60,C.pink],[340,240,20,C.orange],[90,200,-40,C.purple]].map(([a,b,r,c])=>G(a,b,1,P_('M-12,-8 L12,-8 L0,14 Z',c),r)).join('')+
@@ -419,31 +420,31 @@ const PG=[
     G(290,210,1,P_('M-25,4 Q-25,-22 0,-22 Q25,-22 25,4 Q0,-4 -25,4 Z',C.orange)+P_('M10,0 Q32,-4 40,4 Q30,10 8,6 Z',C.orange),25)+
     fx(300,330,LB('VUUUSH!','WHOOSH!','¡FIUUU!'),36,-8,C.lua)+
     MEL(90,440,1.0,{pose:'up',mood:'wow'})+BEN(170,446,1.12,{pose:'reach',mood:'wow',acc:'none'})+LUA(250,440,.98,{pose:'up',mood:'wow'})+PIP(330,446,.82,{pose:'reach',mood:'wow'})},
-{ /* 15 pipas */ cap:LB('PIPO NÃO DESANIMOU E TEVE UMA IDEIA...','PIPO DIDN\'T GIVE UP AND HAD AN IDEA...','PIPO NO SE RINDIÓ Y TUVO UNA IDEA...'),
+{ /* 15 pipas */ t:LB('PIPAS NO CÉU','KITES IN THE SKY','COMETAS EN EL CIELO'), cap:LB('PIPO NÃO DESANIMOU E TEVE UMA IDEIA...','PIPO DIDN\'T GIVE UP AND HAD AN IDEA...','PIPO NO SE RINDIÓ Y TUVO UNA IDEA...'),
   ill:'Atividade: as bandeirinhas viram pipas! Três pipas no céu presas aos ursinhos no morro; a maior está em branco para a criança desenhar. Balão de fala do Pipo: "Vamos fazer pipas!".',
   art:()=>sky()+sun(50,52,22)+cloud(330,40,.7)+hills()+flowers([[30,420,C.red],[380,416,C.pink],[200,450,C.purple]])+
     kite(110,120,.9,C.red)+kite(330,150,.8,C.green)+G(220,110,1,'')+kite(215,96,1.25,C.white,1)+act(184,60,62,72,LB('DESENHE','DRAW','DIBUJA'),6).replace(/<rect x="184" y="60"[^>]*class="r"[^>]*\/>/,'')+
     MEL(80,420,1.0,{pose:'hold'})+ln('M96,368 L110,170')+BEN(170,432,1.1,{pose:'cheer'})+PIP(250,426,.9,{pose:'hold'})+ln('M262,384 L215,216')+LUA(330,428,1.0,{pose:'hold'})+ln('M346,384 L330,196')+
     bal(150,250,240,352,LB('VAMOS FAZER|PIPAS!','LET\'S MAKE|KITES!','¡HAGAMOS|COMETAS!'))},
-{ /* 16 palco */ cap:LB('COM CAIXAS DE PAPELÃO, A TURMA MONTA UM PALCO.','WITH CARDBOARD BOXES, THE FRIENDS BUILD A STAGE.','CON CAJAS DE CARTÓN, LOS AMIGOS ARMAN UN ESCENARIO.'),
+{ /* 16 palco */ t:LB('UM PALCO DE CAIXAS','A BOX STAGE','UN ESCENARIO DE CAJAS'), cap:LB('COM CAIXAS DE PAPELÃO, A TURMA MONTA UM PALCO.','WITH CARDBOARD BOXES, THE FRIENDS BUILD A STAGE.','CON CAJAS DE CARTÓN, LOS AMIGOS ARMAN UN ESCENARIO.'),
   ill:'Caixas de papelão empilhadas viram um palco com torres. Bento carrega uma caixa, Lua pinta estrelas, Mel segura um rolo de fita e Pipo espia de dentro de uma caixa.',
   art:()=>sky()+cloud(80,50,.8)+cloud(300,70,.6)+hills()+box(40,340,90,80)+box(130,340,140,60,0)+box(270,340,90,80)+box(50,260,70,56)+box(280,260,70,56)+P_('M50,204 L85,170 L120,204 Z',C.red)+P_('M280,204 L315,170 L350,204 Z',C.blue)+ln('M85,170 L85,150')+P_('M85,150 L104,156 L85,162 Z',C.sun)+ln('M315,170 L315,150')+P_('M315,150 L334,156 L315,162 Z',C.sun)+
     star(200,300,12)+star(82,300,8,C.pink)+star(316,300,8,C.green)+
     BEN(80,446,1.05,{pose:'carry',armsFront:1})+box(56,424,48,36)+LUA(200,446,1.0,{pose:'hold'})+(()=>{const [px,py]=paw(200,446,1,'hold',1);return brush(px,py+6,30,C.sun)})()+paintPot(240,452,C.sun)+
     MEL(300,446,.95,{pose:'out'})+(()=>{const [px,py]=paw(300,446,.95,'out',1);return circ(px+8,py+4,10,C.lilac)+circ(px+8,py+4,4,C.white)})()+
     PIP(368,438,.75,{head:1})+box(340,460,58,40,1)},
-{ /* 17 tudo pronto */ cap:LB('BALÕES, LANTERNAS E MESA CHEIA. TUDO PRONTO!','BALLOONS, LANTERNS AND A FULL TABLE. ALL SET!','GLOBOS, FAROLITOS Y LA MESA LLENA. ¡TODO LISTO!'),
+{ /* 17 tudo pronto */ t:LB('TUDO PRONTO!','ALL SET!','¡TODO LISTO!'), cap:LB('BALÕES, LANTERNAS E MESA CHEIA. TUDO PRONTO!','BALLOONS, LANTERNS AND A FULL TABLE. ALL SET!','GLOBOS, FAROLITOS Y LA MESA LLENA. ¡TODO LISTO!'),
   ill:'Fim de tarde: varal de luzinhas e lanternas, cacho de balões, mesa comprida com bolo, cupcakes, biscoitos, jarra e frutas. Mel traz um prato de biscoitos; Bento amarra os balões.',
   art:()=>sky(C.dusk)+sun(330,220,26)+hills()+lights(0,30,400,30,12,14)+lantern(80,92,C.red)+lantern(200,104,C.sun)+lantern(320,92,C.blue)+
     [[40,160,C.red],[66,140,C.blue],[30,120,C.sun],[58,104,C.green],[86,118,C.pink]].map(([a,b,c])=>balloon(a,b,1,c)).join('')+
     BEN(62,330,1.0,{pose:'hold'})+table(110,330,280,C.lilac)+cake(210,326,.75)+cupcake(150,328,.9)+cupcake(270,328,.9,C.mint)+G(330,326,1,P_('M-18,0 L18,0 L14,-10 L-14,-10 Z',C.white)+circ(-8,-16,7,C.red)+circ(6,-18,7,C.orange)+circ(0,-26,7,C.sun))+jug(370,328)+
     MEL(220,456,1.0,{pose:'carry',armsFront:1})+ell(220,438,28,7,C.white)+cookie(206,432,7)+cookie(224,430,7)+cookie(214,424,6)+gift(340,454,1.2,C.purple,C.sun)+gift(370,456,.9,C.red,C.green)},
-{ /* 18 convidados */ cap:LB('OS AMIGOS DO BOSQUE CHEGARAM PARA A FESTA!','THE FOREST FRIENDS ARRIVED FOR THE PARTY!','¡LOS AMIGOS DEL BOSQUE LLEGARON A LA FIESTA!'),
+{ /* 18 convidados */ t:LB('BEM-VINDOS, AMIGOS!','WELCOME, FRIENDS!','¡BIENVENIDOS, AMIGOS!'), cap:LB('OS AMIGOS DO BOSQUE CHEGARAM PARA A FESTA!','THE FOREST FRIENDS ARRIVED FOR THE PARTY!','¡LOS AMIGOS DEL BOSQUE LLEGARON A LA FIESTA!'),
   ill:'Chegada dos convidados: coelhinha com presente, porco-espinho, patinho de chapéu de festa, passarinho e caracol. Mel e Bento recebem todos acenando, sob bandeirinhas e balões.',
   art:()=>sky()+cloud(200,40,.7)+hills()+bunting(0,70,400,70,10,16)+balloon(30,150,1,C.red)+balloon(370,160,1,C.blue)+balloon(350,130,.9,C.sun)+tree(380,330,.7,1)+
     MEL(60,430,1.0,{pose:'wave'})+BEN(130,436,1.1,{pose:'wave',flip:1})+
     bunny(210,446,1.15,C.white)+gift(240,430,.8,C.pink,C.blue)+hedgehog(290,448,1.0)+duck(354,448,1.0)+bird(260,250,.8,C.blue,1)+bird(310,220,.7,C.orange,1)+snail(180,450,.7)+flowers([[20,456,C.pink],[100,458,C.purple]])},
-{ /* 19 show */ cap:LB('NO PALCO, A TURMA CANTA BEM ALTO. A PLATEIA BATE PALMAS!','ON STAGE, THE FRIENDS SING OUT LOUD. THE CROWD CLAPS!','EN EL ESCENARIO, LOS AMIGOS CANTAN BIEN FUERTE. ¡EL PÚBLICO APLAUDE!'),
+{ /* 19 show */ t:LB('O GRANDE SHOW','THE BIG SHOW','EL GRAN SHOW'), cap:LB('NO PALCO, A TURMA CANTA BEM ALTO. A PLATEIA BATE PALMAS!','ON STAGE, THE FRIENDS SING OUT LOUD. THE CROWD CLAPS!','EN EL ESCENARIO, LOS AMIGOS CANTAN BIEN FUERTE. ¡EL PÚBLICO APLAUDE!'),
   ill:'Show no palco de caixas com cortinas vermelhas e holofotes: Mel canta, Bento no tambor, Lua no violão, Pipo nas maracas. Na plateia, de costas: coelhinha, patinho e porco-espinho.',
   art:()=>rect(0,0,400,460,C.night)+star(40,40,7)+star(360,36,8)+star(200,24,6)+spotlight(30,10,140)+spotlight(370,10,-140)+
     P_('M0,0 L70,0 Q50,120 80,330 L0,330 Z',C.red)+P_('M400,0 L330,0 Q350,120 320,330 L400,330 Z',C.red)+ln('M20,0 Q16,160 30,330 M44,0 Q34,160 56,330 M380,0 Q384,160 370,330 M356,0 Q366,160 344,330')+
@@ -451,28 +452,28 @@ const PG=[
     BEN(120,320,.95,{pose:'cheer',mood:'sing'})+drum(120,328,.9)+MEL(200,322,1.0,{pose:'up',mood:'sing'})+LUA(270,320,.95,{pose:'carry',armsFront:1,mood:'sing'})+guitar(272,326,.8,-30)+PIP(330,322,.75,{pose:'cheer',mood:'sing'})+
     note(170,170,1,C.sun)+note(230,150,1.1,C.pink)+note(300,190,.9,C.green)+
     bunny(80,470,1.1,C.white)+duck(200,476,1.15)+hedgehog(320,470,1.1)},
-{ /* 20 as cores voltam */ cap:LB('E AS CORES VOLTARAM, DANÇANDO PELO CÉU! PINTE O MORRO COM TODAS ELAS.','AND THE COLORS CAME BACK, DANCING IN THE SKY! COLOR THE HILL WITH ALL OF THEM.','¡Y LOS COLORES VOLVIERON, BAILANDO POR EL CIELO! PINTA LA COLINA CON TODOS.'),
+{ /* 20 as cores voltam */ t:LB('AS CORES VOLTARAM!','THE COLORS ARE BACK!','¡VOLVIERON LOS COLORES!'), cap:LB('E AS CORES VOLTARAM, DANÇANDO PELO CÉU! PINTE O MORRO COM TODAS ELAS.','AND THE COLORS CAME BACK, DANCING IN THE SKY! COLOR THE HILL WITH ALL OF THEM.','¡Y LOS COLORES VOLVIERON, BAILANDO POR EL CIELO! PINTA LA COLINA CON TODOS.'),
   ill:'O grande momento: faixas de cores em ondas atravessam o céu, sol, borboletas e flores por todo lado; casa-árvore e árvores. Os ursinhos pulam de alegria no centro.',
   art:()=>sky()+sun(340,50,22)+[C.red,C.orange,C.sun,C.green,C.blue,C.purple].map((c,i)=>ribbon(80+i*16,22,i*.25,c)).join('')+hills()+treehouse(60,332,.7)+tree(350,300,.8,1)+
     butterfly(80,40,.9,C.pink)+butterfly(250,210,.8,C.blue,-10)+butterfly(160,220,.8,C.orange,8)+butterfly(370,200,.7,C.purple)+
     flowers([[20,456,C.red],[50,446,C.purple],[120,452,C.pink],[180,458,C.orange],[230,450,C.blue],[300,456,C.red],[350,446,C.sun],[385,456,C.purple],[150,420,C.pink],[260,424,C.red]])+
     MEL(140,410,1.0,{pose:'up'})+BEN(210,404,1.12,{pose:'cheer'})+LUA(280,410,.98,{pose:'up'})+PIP(330,398,.8,{pose:'cheer'})+star(120,280,8)+star(300,290,8,C.pink)},
-{ /* 21 dança */ cap:LB('À NOITE, TODOS DANÇAM DE MÃOS DADAS.','AT NIGHT, EVERYONE DANCES HAND IN HAND.','POR LA NOCHE, TODOS BAILAN DE LA MANO.'),
+{ /* 21 dança */ t:LB('DANÇA DAS ESTRELAS','STARLIGHT DANCE','BAILE DE ESTRELLAS'), cap:LB('À NOITE, TODOS DANÇAM DE MÃOS DADAS.','AT NIGHT, EVERYONE DANCES HAND IN HAND.','POR LA NOCHE, TODOS BAILAN DE LA MANO.'),
   ill:'Noite estrelada com lua, luzinhas e lanternas. Uma roda de dança: os quatro ursinhos, a coelhinha e o patinho de mãos dadas na grama.',
   art:()=>sky(C.night)+moon(330,70)+[[40,40,7],[120,80,5],[220,40,6],[380,140,5],[180,120,4],[60,150,5]].map(([a,b,r])=>star(a,b,r)).join('')+hills('#3c7d4e','#4f9a5a')+lights(0,190,400,190,10,10)+lantern(110,236,C.red)+lantern(290,236,C.sun)+
     bunny(56,436,1.0,C.white)+MEL(118,426,.95,{pose:'hug',mood:'closed'})+BEN(190,432,1.05,{pose:'hug',mood:'closed'})+LUA(262,426,.95,{pose:'hug',mood:'closed'})+PIP(326,430,.8,{pose:'hug',mood:'closed'})+duck(372,440,.9)+note(200,300,1,C.sun)+note(100,320,.9,C.pink)+note(310,300,.9,C.blue)},
-{ /* 22 pijama */ cap:LB('DE PIJAMA, A TURMA OLHA OS DESENHOS DO DIA. QUE DIA COLORIDO!','IN PAJAMAS, THE FRIENDS LOOK AT THE DAY\'S DRAWINGS. WHAT A COLORFUL DAY!','EN PIJAMA, LOS AMIGOS MIRAN LOS DIBUJOS DEL DÍA. ¡QUÉ DÍA TAN COLORIDO!'),
+{ /* 22 pijama */ t:LB('BOA NOITE, TURMA!','GOOD NIGHT, FRIENDS!','¡BUENAS NOCHES, AMIGOS!'), cap:LB('DE PIJAMA, A TURMA OLHA OS DESENHOS DO DIA. QUE DIA COLORIDO!','IN PAJAMAS, THE FRIENDS LOOK AT THE DAY\'S DRAWINGS. WHAT A COLORFUL DAY!','EN PIJAMA, LOS AMIGOS MIRAN LOS DIBUJOS DEL DÍA. ¡QUÉ DÍA TAN COLORIDO!'),
   ill:'Atividade: sala aconchegante à noite. Na parede, quadros com desenhos do dia e duas molduras vazias para a criança desenhar. Os quatro de pijama e touca no sofá, com cobertor; canecas de chocolate na mesinha.',
   art:()=>room('#e6e9ff','#d9b38c',330)+win(300,40,80,70,moon(352,74)+star(318,60,5)+star(334,96,4))+
     frame(20,30,80,64,sun(60,62,14))+frame(110,24,70,80,flower(145,92,C.red,1.4))+act(196,30,86,76,LB('SEU DESENHO','YOUR DRAWING','TU DIBUJO'),6)+act(30,124,110,78,LB('SEU DESENHO','YOUR DRAWING','TU DIBUJO'),6)+frame(160,126,90,70,kite(205,150,.45,C.red))+frame(268,130,90,66,heart(313,163,1.6,C.pink))+
     sofa(30,400,340)+MEL(90,354,.85,{hat:'pj',pjc:C.pink,pjs:1,acc:'none',mood:'closed'})+BEN(170,356,.95,{hat:'pj',pjc:C.blue,pjs:1,acc:'none'})+LUA(250,354,.85,{hat:'pj',pjc:C.lilac,pjs:1})+PIP(320,356,.72,{hat:'pj',pjc:C.green,pjs:1,acc:'none',mood:'closed'})+
     sofaFront(30,400,340)+
     rect(150,420,100,10,C.wood,3)+rect(160,430,8,30,C.dwood)+rect(232,430,8,30,C.dwood)+mug(180,420,C.red)+mug(220,420,C.blue)},
-{ /* 23 seu festival */ cap:LB('AGORA É A SUA VEZ: DESENHE O SEU FESTIVAL!','NOW IT\'S YOUR TURN: DRAW YOUR OWN FESTIVAL!','AHORA TE TOCA A TI: ¡DIBUJA TU PROPIO FESTIVAL!'),
+{ /* 23 seu festival */ t:LB('MEU FESTIVAL','MY FESTIVAL','MI FESTIVAL'), cap:LB('AGORA É A SUA VEZ: DESENHE O SEU FESTIVAL!','NOW IT\'S YOUR TURN: DRAW YOUR OWN FESTIVAL!','AHORA TE TOCA A TI: ¡DIBUJA TU PROPIO FESTIVAL!'),
   ill:'Atividade livre: moldura grande para a criança desenhar o próprio festival, com bandeirinhas no alto, balões nos cantos e os ursinhos espiando embaixo.',
   art:()=>act(20,20,360,370,LB('MEU FESTIVAL','MY FESTIVAL','MI FESTIVAL'),26)+bunting(24,40,376,40,11,10)+balloon(44,120,.9,C.red)+balloon(356,124,.9,C.blue)+
     MEL(60,470,.9,{head:1})+BEN(150,474,.95,{head:1})+LUA(250,470,.9,{head:1})+PIP(340,468,.8,{head:1})},
-{ /* 24 certificado */ cap:LB('CERTIFICADO DE ARTISTA DO MORRO DO TREVO','CLOVER HILL ARTIST CERTIFICATE','CERTIFICADO DE ARTISTA DE LA COLINA DEL TRÉBOL'),
+{ /* 24 certificado */ t:LB('ARTISTA DO MORRO DO TREVO','CLOVER HILL ARTIST','ARTISTA DE LA COLINA DEL TRÉBOL'), cap:LB('CERTIFICADO DE ARTISTA DO MORRO DO TREVO','CLOVER HILL ARTIST CERTIFICATE','CERTIFICADO DE ARTISTA DE LA COLINA DEL TRÉBOL'),
   ill:'Certificado: moldura de estrelas e corações, linha para o nome da criança, medalha e os quatro ursinhos comemorando.',
   art:()=>rect(10,10,380,440,C.cream,24)+rect(24,24,352,412,C.white,16)+[...Array(9)].map((_,i)=>star(40+i*40,24,8,[C.red,C.sun,C.blue][i%3])+star(40+i*40,436,8,[C.green,C.pink,C.orange][i%3])).join('')+
     medal(200,150,1.6)+TX(200,186,LB('ESTE CERTIFICADO É DE:','THIS CERTIFICATE GOES TO:','ESTE CERTIFICADO ES PARA:'),16)+ln('M70,232 L330,232','stroke-dasharray="2 6" style="stroke-width:2.4"')+
@@ -481,13 +482,21 @@ const PG=[
 ];
 
 /* ================= montagem da página 850×1100 ================= */
-const SC=1.8,OX=65,OY=200;
+const SC=1.875,OX=50,OY=46;
 function pageSVG(p,i){
-  const n=i+1;let top='';
-  if(!p.title&&p.cap){const lines=wrap(tx(p.cap),34);const fs=lines.length>2?28:31;top=`<text font-size="${fs}" text-anchor="middle" class="cap">`+lines.map((l,j)=>`<tspan x="425" y="${(lines.length>2?84:100)+j*fs*1.22}">${l}</tspan>`).join('')+'</text>';}
-  const framed=!p.title&&![2,3,23,24].includes(n);
-  const scene=`<g transform="translate(${OX},${p.title?120:OY}) scale(${SC})" style="stroke-width:${SW}">`+(framed?`<clipPath id="cl${n}"><rect x="0" y="0" width="400" height="460" rx="20"/></clipPath><g clip-path="url(#cl${n})">${p.art()}</g><rect x="0" y="0" width="400" height="460" rx="20" class="l" style="stroke-width:3"/>`:p.art())+'</g>';
-  return `<svg viewBox="0 0 850 1100" class="pic" data-p="${n}" role="img" aria-label="${p.cap?tx(p.cap):tx(T.title).replace('|',' ')}"><rect width="850" height="1100" fill="#fff"/>${top}${scene}${n>1?`<text x="425" y="1052" font-size="20" text-anchor="middle">${n}</text>`:''}</svg>`;
+  const n=i+1;let body='';
+  if(p.story){
+    body=`<text x="425" y="130" font-size="58" text-anchor="middle" class="h">${tx(p.t)}</text>`+
+      `<g style="stroke-width:${SW*1.6}">${star(150,112,16)+star(700,112,16,C.pink)}</g>`+
+      `<foreignObject x="95" y="170" width="660" height="700"><div xmlns="http://www.w3.org/1999/xhtml" style="font:400 24.5px/1.55 Andika,sans-serif;color:#1c1c1c">${STORY[lang].map(t=>`<p style="margin:0 0 20px">${t}</p>`).join('')}</div></foreignObject>`+
+      `<g transform="translate(${OX},826) scale(${SC})" style="stroke-width:${SW}">${MEL(70,130,.95,{head:1})+BEN(160,134,1,{head:1})+LUA(250,130,.95,{head:1})+PIP(330,128,.85,{head:1})+heart(30,100,1,C.red)+heart(380,90,1,C.pink)}</g>`;
+  }else{
+    const framed=!p.title&&![3,23,24].includes(n);
+    body=`<g transform="translate(${OX},${OY}) scale(${SC})" style="stroke-width:${SW}">`+(framed?`<clipPath id="cl${n}"><rect x="0" y="0" width="400" height="460" rx="24"/></clipPath><g clip-path="url(#cl${n})">${p.art()}</g><rect x="0" y="0" width="400" height="460" rx="24" class="l" style="stroke-width:3.4"/>`:p.art())+'</g>';
+    if(p.title) body+=`<text x="425" y="1000" font-size="30" text-anchor="middle" class="h">${tx(T.owner)}</text>`+ln('M190,1050 L660,1050','stroke-dasharray="2 9" style="stroke-width:4"');
+    else if(p.t) body+=`<text x="425" y="1000" font-size="${tx(p.t).length>22?32:38}" text-anchor="middle" class="h">${tx(p.t)}</text>`;
+  }
+  return `<svg viewBox="0 0 850 1100" class="pic" data-p="${n}" role="img" aria-label="${p.t?tx(p.t):tx(T.title).replace('|',' ')}"><rect width="850" height="1100" fill="#fff"/>${body}${n>1?`<text x="425" y="1052" font-size="20" text-anchor="middle">${n}</text>`:''}</svg>`;
 }
 
 /* ================= capa KDP (1/100 pol) ================= */
@@ -497,9 +506,9 @@ const CT={
   blurb:{pt:'Certa manhã, o Morro do Trevo amanheceu todo branquinho: as cores saíram de férias! Mel, Bento, Lua e Pipo decidem fazer um festival para chamá-las de volta, com convites, biscoitos, música, fantasias e muita imaginação. Mas, para as cores voltarem de verdade, eles precisam da sua ajuda!',
     en:'One morning, Clover Hill woke up all white: the colors had gone on vacation! Mel, Bento, Lua and Pipo decide to throw a festival to call them back, with invitations, cookies, music, costumes and lots of imagination. But to really bring the colors home, they need your help!',
     es:'Una mañana, la Colina del Trébol amaneció toda blanca: ¡los colores se fueron de vacaciones! Mel, Bento, Lua y Pipo deciden hacer un festival para llamarlos, con invitaciones, galletas, música, disfraces y mucha imaginación. ¡Pero para que los colores vuelvan de verdad, necesitan tu ayuda!'},
-  bul:{pt:['24 páginas para colorir, com cenas cheias de detalhes','9 atividades para desenhar, decorar e inventar','Traço grosso e arredondado, fácil de pintar','Páginas impressas de um lado só'],
-    en:['24 pages to color, with scenes full of details','9 activities to draw, decorate and invent','Bold, rounded lines that are easy to color','Single-sided pages'],
-    es:['24 páginas para colorear, con escenas llenas de detalles','9 actividades para dibujar, decorar e inventar','Trazo grueso y redondeado, fácil de pintar','Páginas impresas por un solo lado']},
+  bul:{pt:['Ilustrações grandes, uma por página, com verso em branco','8 atividades para desenhar, decorar e inventar','Traço grosso e arredondado, fácil de pintar'],
+    en:['Big illustrations, one per page, blank on the back','8 activities to draw, decorate and invent','Bold, rounded lines that are easy to color'],
+    es:['Ilustraciones grandes, una por página, con el reverso en blanco','8 actividades para dibujar, decorar e inventar','Trazo grueso y redondeado, fácil de pintar']},
   also:{pt:'TAMBÉM EM INGLÊS E ESPANHOL',en:'ALSO IN PORTUGUESE AND SPANISH',es:'TAMBIÉN EN PORTUGUÉS E INGLÉS'}
 };
 function kdpCover(){
@@ -518,8 +527,9 @@ function kdpCover(){
   const back=`<svg x="${BL}" y="${BL}" width="${TW}" height="${TH}" viewBox="0 0 400 518" overflow="visible" preserveAspectRatio="none"><g style="stroke-width:${SW}">`+
     lights(10,8,390,8,12,8)+
     `<text x="200" y="76" font-size="${tx(CT.backH).length>28?19:22}" text-anchor="middle" class="h">${tx(CT.backH)}</text>`+
-    `<foreignObject x="26" y="90" width="348" height="232"><div xmlns="http://www.w3.org/1999/xhtml" style="font:700 12.4px/1.42 Andika,sans-serif;color:#1c1c1c;background:#ffffffee;border:2px solid #1c1c1c;border-radius:16px;padding:10px 14px"><p style="margin:0 0 8px">${tx(CT.blurb)}</p><ul style="margin:0;padding:0 0 0 16px;font-size:11px;line-height:1.55">${CT.bul[lang].map(b=>`<li>${b}</li>`).join('')}</ul><p style="margin:8px 0 0;font:800 11px Baloo\\ 2,sans-serif">${tx(CT.also)}</p></div></foreignObject>`+
-    LUA(60,470,.95,{pose:'wave'})+PIP(140,474,.8,{pose:'cheer'})+bunny(206,476,.9)+kite(150,390,.5,C.red)+ln('M150,418 L156,446')+
+    `<foreignObject x="26" y="88" width="348" height="190"><div xmlns="http://www.w3.org/1999/xhtml" style="font:700 11.2px/1.36 Andika,sans-serif;color:#1c1c1c;background:#ffffffee;border:2px solid #1c1c1c;border-radius:16px;padding:10px 14px"><p style="margin:0 0 8px">${tx(CT.blurb)}</p><ul style="margin:0;padding:0 0 0 16px;font-size:10.4px;line-height:1.45">${CT.bul[lang].map(b=>`<li>${b}</li>`).join('')}</ul><p style="margin:5px 0 0;font:800 10.5px Baloo\\ 2,sans-serif">${tx(CT.also)}</p></div></foreignObject>`+
+    [[9,40,286,-5],[13,158,280,3],[20,276,286,-3]].map(([n,x,y,r])=>`<g transform="rotate(${r} ${x+42} ${y+54})"><rect x="${x-3}" y="${y-3}" width="90" height="115" rx="4" class="bs" style="filter:drop-shadow(0 2px 2px #0004)"/>`+pageSVG(PG[n-1],n-1).replace('<svg viewBox="0 0 850 1100" class="pic"',`<svg x="${x}" y="${y}" width="84" height="109" viewBox="0 0 850 1100" class="pic thumb"`)+'</g>').join('')+
+    LUA(52,486,.72,{pose:'wave'})+PIP(118,488,.62,{pose:'cheer'})+bunny(176,490,.7)+
     flowers([[24,500,C.red],[100,506,C.orange],[178,502,C.pink],[240,504,C.purple]])+
     `<rect x="${400-11.8-94.1}" y="${518-11.8-56.5}" width="94.1" height="56.5" class="bs"/></g></svg>`;
   const s=37.5,gd=`<g class="gd" fill="none" style="font-family:Andika;font-size:14px">`+
@@ -541,7 +551,7 @@ function render(){
   book.innerHTML=PG.map((p,i)=>`<div class="pg" id="pg${i+1}">${pageSVG(p,i)}</div><div class="blank"></div>`).join('');
   paint();
   document.getElementById('rot').innerHTML=PG.map((p,i)=>`<div><b>${i+1}</b><span><em>${p.cap?tx(p.cap):tx(T.title).replace('|',' ')}</em></span><span><i>${p.ill}</i></span></div>`).join('');
-  const k=document.getElementById('kdp');k.innerHTML=kdpCover();k.querySelectorAll('.r').forEach(e=>e.setAttribute('fill',e.dataset.c));
+  const k=document.getElementById('kdp');k.innerHTML=kdpCover();k.querySelectorAll('.r').forEach(e=>e.setAttribute('fill',e.closest('.thumb')?'#fff':e.dataset.c));
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
   watch();
