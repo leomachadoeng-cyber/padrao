@@ -1,0 +1,13 @@
+{
+  "name": "livros-morro-do-trevo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "preparar": "playwright install chromium",
+    "gerar": "node ferramentas/gerar-pdfs.js"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "playwright": "1.66.1"
+  }
+}
